@@ -130,7 +130,7 @@ You are my learning coach for the AI Agentic Platform codebase.
 
 **What I Need to Learn (In Scope):**
 1. **Microservices Fundamentals**
-   - What microservices are (in practice, not theory)
+   - What microservices are (in practice and theory)
    - Why microservices are a good fit for an AI Agentic Platform
    - How microservices differ from a modular monolith
 
