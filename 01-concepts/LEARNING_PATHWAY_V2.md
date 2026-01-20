@@ -105,17 +105,20 @@ After completing **Phase 1 (Common)**, choose your primary track:
 - See: `PLATFORM_OVERVIEW.md`
 
 **In Scope (Learn Now)**:
+
 - What microservices are and why we use them
 - How our 8 services are organized
 - Service-to-service communication patterns (REST, NATS)
 - Data isolation per service
 
 **Out of Scope (Later Phases)**:
+
 - Service mesh and Kubernetes orchestration (Phase 3)
 - Advanced deployment strategies like blue-green (Phase 3)
 - Circuit breakers and resilience patterns (Phase 2)
 
 **Learning Prompt**:
+
 ```
 You are my learning coach for the AI Agentic Platform codebase.
 
@@ -126,10 +129,30 @@ You are my learning coach for the AI Agentic Platform codebase.
 **Track:** Common (All Tracks)
 
 **What I Need to Learn (In Scope):**
-- What microservices are and why we use them for this AI platform
-- How services should communicate (sync via REST vs async via NATS)
-- Data isolation strategies per service
-- Common pitfalls and how to avoid them
+1. **Microservices Fundamentals**
+   - What microservices are (in practice and theory)
+   - Why microservices are a good fit for an AI Agentic Platform
+   - How microservices differ from a modular monolith
+
+2. **Service Boundaries in Our Platform**
+   - Responsibilities of each of the 8 services
+   - Why these boundaries exist
+   - What belongs in Main Service vs other services
+
+3. **Service-to-Service Communication**
+   - When to use synchronous REST calls
+   - When to use asynchronous NATS events
+   - Examples from our platform (e.g., Audit Trail, Vectorization)
+
+4. **Data Isolation**
+   - Why each service owns its data
+   - How services share data safely without shared databases
+   - Common data isolation violations and their consequences
+
+5. **Common Pitfalls**
+   - Distributed monoliths
+   - Tight coupling between services
+   - Overusing REST or underusing async messaging
 
 **What I Should NOT Learn Right Now (Out of Scope):**
 - Service mesh and Kubernetes orchestration (Phase 3)
@@ -192,10 +215,31 @@ You are my learning coach for the AI Agentic Platform codebase.
 **Track:** Common (All Tracks)
 
 **What I Need to Learn (In Scope):**
-- What multi-tenancy is and why it's important for SaaS
-- Our approach: shared schema with organizationId filtering
-- Security implications and how to prevent tenant data leakage
-- Correct vs incorrect query patterns (always filter by organizationId)
+1. **Multi-Tenancy Fundamentals**
+   - What multi-tenancy means in a SaaS application
+   - Why multi-tenancy is critical for security, trust, and scalability
+   - How multi-tenancy differs from simple user-based access control
+
+2. **Tenant Isolation Using `organizationId`**
+   - Why `organizationId` is the primary isolation boundary in our platform
+   - How tenant context flows from authentication → API → services → database
+   - How `organizationId` should be validated and never trusted from the client
+
+3. **Query Patterns That Enforce Tenant Isolation**
+   - Mandatory tenant filters in every read/write query
+   - Safe patterns (`WHERE organization_id = :orgId`)
+   - Dangerous patterns (missing filters, implicit joins, background jobs)
+
+4. **Security Implications & Data Leakage Prevention**
+   - How cross-tenant data leaks happen in real systems
+   - Horizontal privilege escalation vs authentication failures
+   - Why “authorized user” does NOT automatically mean “authorized tenant”
+
+5. **Common Pitfalls**
+   - Forgetting tenant filters in new tables or features
+   - Reusing admin queries in user-facing APIs
+   - Async jobs and event handlers losing tenant context
+
 
 **What I Should NOT Learn Right Now (Out of Scope):**
 - Database-per-tenant architecture (not our approach)
