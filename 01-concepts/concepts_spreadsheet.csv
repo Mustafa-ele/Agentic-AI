@@ -1,0 +1,36 @@
+ID,Concept,Sub-Concept,Category,Priority,Description,Our Implementation,Key Files/Paths
+1,Microservices Architecture,,Engineering,P1,"Architectural pattern where an application is composed of loosely coupled, independently deployable services","8 core services communicating via REST APIs and NATS messaging",PLATFORM_OVERVIEW.md
+2,Multi-Tenancy,,Engineering,P1,"Software architecture where a single instance serves multiple tenants while keeping data isolated","organizationId filter on all queries, tenant-prefixed storage",All service routes
+3,Event-Driven Architecture,,Engineering,P1,"Architecture pattern where services communicate through events for loose coupling","NATS JetStream for audit, Redis Streams for jobs, SSE for frontend",audit-trail-service/, redis-queuing-service/
+4,API Design (RESTful),,Engineering,P1,"Design principles for creating consistent, predictable HTTP APIs","Zod validation, snake_case responses, rate limiting, OpenAPI docs",main-service/src/modules/
+5,Authentication & Authorization,RBAC,Engineering,P1,"Session-based auth with role-based access control","BetterAuth, Admin/User roles, team-based scoping",main-service/src/plugins/betterAuth.ts
+6,Database Design,Drizzle ORM,Engineering,P1,"Relational database schemas with type-safe ORM access","PostgreSQL + Drizzle, migrations via drizzle-kit",main-service/src/db/
+7,Async Programming,Concurrency,Engineering,P1,"Non-blocking code handling multiple operations concurrently","async/await in Python and TypeScript, Promise.all()",All services
+8,Streaming,SSE,Engineering,P1,"Server-Sent Events for real-time data push to clients","AI responses streamed via SSE to frontend",conversational-service/, frontend/lib/custom-stream.ts
+9,Caching Strategies,,Engineering,P2,"Storing frequently accessed data to reduce latency","Redis caching, SWR client-side, singleton pattern",main-service/, frontend/
+10,Error Handling,Logging,Engineering,P2,"Consistent error handling and structured logging","status() in routes, pino logger, trace IDs",All services
+11,Testing Strategies,,Engineering,P2,"Unit, integration, and e2e testing approaches","Schema validation tests, mocked externals, 100% validation coverage",__tests__/ directories
+12,Docker,Containerization,Infrastructure,P2,"Packaging applications with dependencies into containers","Multi-stage builds, non-root user, docker-compose",Dockerfile files, docker-compose.yml
+13,Vector Databases,RAG,AI/ML,P2,"Embeddings storage for semantic search and retrieval-augmented generation","Weaviate, document chunking, RAG pipeline",vectorization-service/
+14,LLM Integration,,AI/ML,P2,"Integrating LLMs (OpenAI, Anthropic, Google) into applications","Multi-provider via LangChain, tier-based models, streaming",conversational-service/, non-conversational-service/
+15,Queue-Based Job Processing,,Engineering,P2,"Async job processing with message queues","Redis Streams, dual queues, dead letter queue, janitor recovery",redis-queuing-service/
+16,TypeScript Type System,,TypeScript,P1,"Static type checking with compile-time error detection","Strict mode, Zod inference, no classes",main-service/
+17,Elysia Framework,,TypeScript,P1,"High-performance TypeScript web framework for Bun","Routes with guards, plugin architecture, OpenAPI",main-service/src/modules/
+18,Drizzle ORM,,TypeScript,P1,"Type-safe database access with SQL-like query builder","Schema in db/schema.ts, migrations, findMany/findFirst",main-service/src/db/
+19,Zod Validation,,TypeScript,P1,"Schema validation with static type inference","Request/response validation, coercion, custom messages",*.schema.ts files
+20,Bun Runtime,,TypeScript,P2,"Fast JavaScript/TypeScript runtime with built-in tools","bun run dev, bun install, bunx commands",main-service/package.json
+21,FastAPI Framework,,Python,P1,"Modern async web framework for Python APIs","All Python services, Pydantic models, dependency injection",*/src/main.py
+22,Pydantic,,Python,P1,"Data validation using Python type annotations","Request/response models, settings management",*/src/model/
+23,LangChain & LangGraph,,Python,P1,"Framework for building LLM applications with chains and graphs","Chat agents, RAG, workflow automation",conversational-service/, non-conversational-service/
+24,Async Python,,Python,P1,"Asyncio-based concurrent programming","ASGI with uvicorn, async/await, asyncio.gather",All Python services
+25,React Fundamentals,,React,P1,"Component-based UI with hooks","React 19, functional components, custom hooks",frontend/components/
+26,Next.js App Router,,React,P1,"React framework with file-based routing and server components","Next.js 15, Server Components, use client directive",frontend/app/
+27,State Management,Zustand,React,P1,"Lightweight global state management","Stores in /store, SWR for server state",frontend/store/
+28,TailwindCSS,,React,P2,"Utility-first CSS framework","All styling, tailwind-merge, clsx",frontend/tailwind.config.ts
+29,shadcn/ui Components,,React,P2,"Radix-based accessible UI components","/components/ui, Button, Dialog, Input, etc.",frontend/components/ui/
+30,Custom Hooks,,React,P1,"Reusable stateful logic extraction","use-chat.ts, use-agent.ts, /hooks directory",frontend/hooks/
+31,Redis,,Infrastructure,P3,"In-memory data store for caching and queuing","Streams for jobs, session storage, ioredis client",redis-queuing-service/
+32,PostgreSQL,,Infrastructure,P3,"Relational database with ACID compliance","Primary database, Drizzle/asyncpg access, partitioning",All services
+33,NATS JetStream,,Infrastructure,P3,"Distributed messaging with persistence","Audit events, inter-service communication",audit-trail-service/
+34,Weaviate,,Infrastructure,P3,"Vector database for semantic search","Document embeddings, multi-tenant classes",vectorization-service/
+35,MinIO (S3),,Infrastructure,P3,"S3-compatible object storage","Document storage, tenant-prefixed paths, boto3",vectorization-service/

@@ -1,0 +1,21 @@
+ID,Framework/Package,Category,Service,Priority,Description,Key Concepts,Our Files
+1,Next.js 15,Frontend Framework,Frontend,P1,React framework with App Router and Server Components,"Server Components, Client Components, file-based routing, middleware",frontend/app/
+2,React 19,UI Library,Frontend,P1,Component-based UI library with hooks,"useState, useEffect, useCallback, useMemo, custom hooks",frontend/components/
+3,Zustand,State Management,Frontend,P1,Lightweight global state management,"create(), persist middleware, async actions",frontend/store/
+4,TailwindCSS,CSS Framework,Frontend,P2,Utility-first CSS framework,"Responsive design, dark mode, cn() helper",frontend/tailwind.config.ts
+5,shadcn/ui,UI Components,Frontend,P2,Radix-based accessible UI components,"Dialog, Button, Input, Select, composition patterns",frontend/components/ui/
+6,SWR,Data Fetching,Frontend,P2,React hooks for data fetching with caching,"useSWR, stale-while-revalidate, mutate",frontend/hooks/
+7,Elysia,Web Framework,Main Service,P1,High-performance TypeScript web framework for Bun,"Routes, guards, plugins, validation, OpenAPI",main-service/src/modules/
+8,Drizzle ORM,Database ORM,Main Service,P1,Type-safe SQL ORM for TypeScript,"Schema, queries, relations, migrations",main-service/src/db/
+9,Zod,Validation,Main Service,P1,TypeScript-first schema validation,"Schemas, inference, refinements, transforms",main-service/src/modules/*/*.schema.ts
+10,BetterAuth,Authentication,Main Service,P1,Session-based authentication library,"Sessions, cookies, RBAC",main-service/src/plugins/betterAuth.ts
+11,ioredis,Redis Client,Main Service,P2,Redis client for Node.js/Bun,"Streams, pub/sub, caching",main-service/src/lib/
+12,NATS,Messaging,Main Service,P2,Distributed messaging client,"JetStream, publish, subscribe",main-service/src/lib/
+13,FastAPI,Web Framework,Python Services,P1,Modern async Python web framework,"Routes, Pydantic, dependency injection, SSE",*/src/main.py
+14,Pydantic,Validation,Python Services,P1,Data validation using type annotations,"BaseModel, validators, Settings",*/src/model/
+15,LangChain,LLM Framework,Python Services,P1,Framework for building LLM applications,"Chains, prompts, retrievers, callbacks",*/src/agents/
+16,LangGraph,Workflow Framework,Python Services,P1,Stateful multi-step LLM workflows,"Nodes, edges, state, checkpointing",non-conversational-service/src/agents/
+17,Weaviate Client,Vector DB,Python Services,P2,Client for Weaviate vector database,"Schema, objects, search",vectorization-service/
+18,Playwright,Browser Automation,Non-Conv Service,P2,Browser automation for testing and scraping,"Page, selectors, actions",non-conversational-service/
+19,Redis-py,Redis Client,Python Services,P2,Python Redis client,"Streams, consumer groups",redis-queuing-service/
+20,httpx,HTTP Client,Python Services,P2,Async HTTP client for Python,"AsyncClient, streaming",conversational-service/

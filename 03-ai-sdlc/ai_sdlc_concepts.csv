@@ -1,0 +1,16 @@
+ID,Concept,Category,Priority,Description,Key Action,Reference
+1,Multiple Sessions in Parallel,Workflow,P1,"Run 5+ terminal sessions simultaneously, each focused on specific tasks","Number tabs, keep tasks independent, enable notifications",AI_DRIVEN_SDLC.md
+2,Mix Local and Web Sessions,Workflow,P1,"Use terminal for code edits, web UI for reasoning and planning","Terminal for implementation, web for architecture",AI_DRIVEN_SDLC.md
+3,Pick One Model,Workflow,P2,"Consistency matters more than speed - stick with one model","Use Claude for all development work",AI_DRIVEN_SDLC.md
+4,AGENTS.md as Team Memory,Documentation,P1,"Maintain shared file with conventions and lessons learned","Update when AI makes mistakes, keep < 2000 tokens",AGENTS_MD_GUIDE.md
+5,Plan Mode Then Execute,Workflow,P1,"Start in planning mode, iterate on plan, then auto-accept edits","Plan quality is the real work",AI_DRIVEN_SDLC.md
+6,Slash Commands,Automation,P1,"Convert repetitive prompts into reusable commands","Create workflows in .windsurf/workflows/",WORKFLOWS_GUIDE.md
+7,Subagents,Automation,P2,"Specialized agents for verification and review tasks","Create verify-app and review-code subagents",AI_DRIVEN_SDLC.md
+8,Hooks for Automation,Automation,P2,"Auto-run actions like formatting after every edit","PostToolUse hooks for format, lint",AI_DRIVEN_SDLC.md
+9,Pre-Allow Safe Tools,Security,P1,"Explicitly allow safe operations instead of skipping all permissions","Create safe allowlist, review monthly",AI_DRIVEN_SDLC.md
+10,Save and Restore Context,Workflow,P2,"Preserve progress for long tasks with checkpoints or files","Use progress.md, commit frequently",AI_DRIVEN_SDLC.md
+11,MCP for External Data,Tools,P2,"Connect AI to external tools and data sources","Use Context7, Tavily, Perplexity",AI_DRIVEN_SDLC.md
+12,Ground Work in Verification,Quality,P1,"AI output quality jumps when it can verify with tests/commands","Provide verification commands upfront",AI_DRIVEN_SDLC.md
+13,Share Team Conventions,Collaboration,P1,"Team-critical in git, personal preferences local","Project skills in git, personal in home dir",AI_DRIVEN_SDLC.md
+14,Requirement Specs,Process,P1,"Write clear specs before starting any task","Use REQUIREMENT_SPEC_TEMPLATE.md",REQUIREMENT_SPEC_TEMPLATE.md
+15,Multi-Tab Strategy,Workflow,P1,"One tab = one purpose, sync via git commits","Number tabs, maintain clear ownership",MULTI_TAB_STRATEGY.md
