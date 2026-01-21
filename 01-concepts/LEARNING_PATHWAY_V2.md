@@ -297,10 +297,34 @@ You are my learning coach for the AI Agentic Platform codebase.
 **Track:** Common (All Tracks)
 
 **What I Need to Learn (In Scope):**
-- Event-driven vs request-response: when to use each
-- Basic NATS JetStream concepts: subjects, streams, consumers
-- Basic Redis Streams concepts: consumer groups, acknowledgment
-- SSE for streaming AI responses to frontend
+1. **Request–Response vs Event-Driven**
+   - What synchronous request–response means in practice
+   - What event-driven architecture means in practice
+   - Trade-offs: latency, coupling, reliability, scalability
+   - When *not* to use request–response for AI workloads
+
+2. **NATS JetStream Fundamentals**
+   - Subjects and how they’re named
+   - Streams and what they store
+   - Consumers and delivery models
+   - Typical use cases in our platform (audit logs, background tasks)
+
+3. **Redis Streams Fundamentals**
+   - Streams vs queues
+   - Consumer groups and message claiming
+   - Acknowledgment and pending messages
+   - Why Redis Streams fit job processing and work distribution
+
+4. **SSE (Server-Sent Events)**
+   - What SSE is and how it differs from WebSockets
+   - Why SSE is a good fit for streaming AI responses
+   - How backend streaming maps to frontend UX
+   - Limitations of SSE (one-way, connection lifetime)
+
+5. **Choosing the Right Pattern**
+   - REST vs NATS vs Redis Streams vs SSE
+   - Common mistakes (using REST for long-running jobs)
+   - How to recognize a bad communication choice in PRs
 
 **What I Should NOT Learn Right Now (Out of Scope):**
 - Advanced NATS patterns (durable subscriptions, replay) - Phase 2
@@ -359,11 +383,36 @@ You are my learning coach for the AI Agentic Platform codebase.
 **Track:** Common (All Tracks)
 
 **What I Need to Learn (In Scope):**
-- HTTP methods: GET (read), POST (create), PUT (update), DELETE (remove)
-- Status codes: 200, 201, 400, 401, 403, 404, 500
-- RESTful resource naming conventions
-- Request/response validation with Zod schemas
-- Our snake_case response format convention
+1. **HTTP Methods**
+   - GET for reading resources (idempotent, cacheable)
+   - POST for creating resources (returns 201 with location)
+   - PUT for full updates (idempotent, replaces entire resource)
+   - DELETE for removing resources (idempotent)
+   - When to use PATCH vs PUT
+
+2. **Status Codes**
+   - Success: 200 (OK), 201 (Created), 204 (No Content)
+   - Client errors: 400 (Bad Request), 401 (Unauthorized), 403 (Forbidden), 404 (Not Found)
+   - Server errors: 500 (Internal Server Error)
+   - Choosing the right code for each scenario
+
+3. **RESTful Resource Naming**
+   - Nouns, not verbs (/users, not /getUsers)
+   - Plural names for collections (/bots, /chats)
+   - Nested resources (/bots/{id}/conversations)
+   - Query parameters for filtering and pagination
+
+4. **Request/Response Validation**
+   - Zod schemas for request body, params, and query
+   - Type inference from schemas
+   - Error messages for validation failures
+   - Our snake_case response format convention
+
+5. **Common Pitfalls**
+   - Using POST for everything
+   - Inconsistent naming conventions
+   - Missing validation on inputs
+   - Exposing internal IDs vs public IDs
 
 **What I Should NOT Learn Right Now (Out of Scope):**
 - API versioning strategies - Phase 2
@@ -422,10 +471,35 @@ You are my learning coach for the AI Agentic Platform codebase.
 **Track:** Common (All Tracks)
 
 **What I Need to Learn (In Scope):**
-- Session-based authentication (HTTP-only cookies)
-- Our roles: Admin (full access), User (team-scoped access)
-- Team-based permission scoping
-- How to implement role checks in route handlers
+1. **Session-Based Authentication**
+   - How HTTP-only cookies work for security
+   - Session lifecycle: creation, validation, expiration
+   - Why sessions over JWT for our use case
+   - BetterAuth integration in Elysia
+
+2. **Role-Based Access Control (RBAC)**
+   - Admin role: full access to organization resources
+   - User role: team-scoped access only
+   - How roles are stored and checked
+   - Role hierarchy and inheritance
+
+3. **Team-Based Permission Scoping**
+   - Teams as the permission boundary
+   - Users belong to teams, teams access agents/tools
+   - How team membership affects resource visibility
+   - Cross-team access patterns (when allowed)
+
+4. **Implementing Permission Checks**
+   - Guard middleware for authentication
+   - Role checks in route handlers
+   - Checking team membership before resource access
+   - Returning proper 401 vs 403 status codes
+
+5. **Common Pitfalls**
+   - Checking authentication but not authorization
+   - Forgetting team-level checks after role checks
+   - Exposing admin-only endpoints without guards
+   - Trusting client-provided role information
 
 **What I Should NOT Learn Right Now (Out of Scope):**
 - OAuth2 / OIDC integration - Phase 2
@@ -483,11 +557,36 @@ You are my learning coach for the AI Agentic Platform codebase.
 **Track:** Common (All Tracks)
 
 **What I Need to Learn (In Scope):**
-- Basic schema design principles
-- Drizzle query patterns: findMany, findFirst, insert, update
-- Migration basics (generate with bun db:generate, migrate with bun db:migrate)
-- Always filter by organizationId for multi-tenancy
-- Never modify schema.ts directly - use migrations
+1. **Basic Schema Design Principles**
+   - Tables, columns, and data types
+   - Primary keys and foreign keys
+   - Relationships: one-to-many, many-to-many
+   - When to normalize vs denormalize
+
+2. **Drizzle Query Patterns**
+   - Reading: db.query.table.findMany(), findFirst()
+   - Creating: db.insert(table).values({...})
+   - Updating: db.update(table).set({...}).where(...)
+   - Deleting: db.delete(table).where(...)
+   - Selecting specific columns for performance
+
+3. **Migration Workflow**
+   - Generate migrations: bun db:generate -- name
+   - Apply migrations: bun db:migrate
+   - Never modify schema.ts directly without migrations
+   - Reviewing generated SQL before applying
+
+4. **Multi-Tenancy in Queries**
+   - Always filter by organizationId
+   - Adding organizationId to new tables
+   - Preventing cross-tenant data access
+   - Testing tenant isolation
+
+5. **Common Pitfalls**
+   - Forgetting organizationId filter
+   - N+1 query problems
+   - Missing indexes on frequently queried columns
+   - Modifying schema.ts without generating migrations
 
 **What I Should NOT Learn Right Now (Out of Scope):**
 - Advanced normalization (3NF+) - Phase 2
@@ -545,11 +644,35 @@ You are my learning coach for the AI Agentic Platform codebase.
 **Track:** Common (All Tracks)
 
 **What I Need to Learn (In Scope):**
-- async/await syntax in both Python and TypeScript
-- Promise.all() (TypeScript) and asyncio.gather() (Python) for parallel operations
-- Error handling in async code
-- When to use async vs sync
-- Common pitfalls: blocking the event loop
+1. **async/await Syntax**
+   - Declaring async functions in Python and TypeScript
+   - Using await to pause execution until promise/coroutine resolves
+   - Return values from async functions
+   - Async arrow functions in TypeScript
+
+2. **Parallel Operations**
+   - Promise.all() in TypeScript for concurrent execution
+   - asyncio.gather() in Python for concurrent execution
+   - When parallel execution improves performance
+   - Handling partial failures in parallel operations
+
+3. **Error Handling**
+   - try/catch with async/await
+   - Propagating errors in async chains
+   - Promise.allSettled() for graceful error handling
+   - Async error boundaries in Python
+
+4. **When to Use Async vs Sync**
+   - I/O-bound operations (database, HTTP, file system)
+   - CPU-bound operations (should stay sync or use workers)
+   - Recognizing when async provides no benefit
+   - Converting sync code to async
+
+5. **Common Pitfalls**
+   - Blocking the event loop with sync operations
+   - Forgetting to await async calls
+   - Creating too many concurrent operations
+   - Mixing sync and async incorrectly
 
 **What I Should NOT Learn Right Now (Out of Scope):**
 - Event loop internals - Phase 2
@@ -606,10 +729,35 @@ You are my learning coach for the AI Agentic Platform codebase.
 **Track:** Common (All Tracks)
 
 **What I Need to Learn (In Scope):**
-- SSE vs WebSockets: when to use each
-- SSE event format and protocol
-- Basic SSE implementation in FastAPI (Python)
-- Consuming SSE in React/Next.js frontend
+1. **SSE vs WebSockets**
+   - SSE: one-way server-to-client communication
+   - WebSockets: bidirectional communication
+   - Why SSE is simpler for streaming AI responses
+   - When WebSockets would be necessary (not our case)
+
+2. **SSE Event Format and Protocol**
+   - Event structure: data, event, id, retry fields
+   - Content-Type: text/event-stream
+   - Newline-delimited messages
+   - Keep-alive and connection management
+
+3. **Server-Side SSE Implementation (Python)**
+   - StreamingResponse in FastAPI
+   - Async generators for yielding chunks
+   - Formatting events correctly
+   - Handling client disconnection
+
+4. **Client-Side SSE Consumption (React/Next.js)**
+   - EventSource API basics
+   - Handling incoming messages
+   - Accumulating chunks and updating state
+   - Error handling and reconnection
+
+5. **Common Pitfalls**
+   - Not flushing buffers causing delayed delivery
+   - Forgetting to handle client disconnection
+   - Blocking the event loop during streaming
+   - Not closing connections properly
 
 **What I Should NOT Learn Right Now (Out of Scope):**
 - WebSocket implementation - Phase 2 (we use SSE)
@@ -669,11 +817,36 @@ You are my learning coach for the AI Agentic Platform codebase.
 **Track:** Backend, Frontend
 
 **What I Need to Learn (In Scope):**
-- Basic TypeScript types (string, number, boolean, array, object)
-- Zod schema definition and type inference with z.infer<typeof schema>
-- Generics basics
-- Type vs interface (we prefer types)
-- Strict mode and what it enforces
+1. **Basic TypeScript Types**
+   - Primitives: string, number, boolean, null, undefined
+   - Arrays: string[], Array<string>
+   - Objects: { key: type } and Record<K, V>
+   - Union types: string | number
+   - Literal types: "success" | "error"
+
+2. **Zod Schema Definition and Type Inference**
+   - Defining schemas: z.object(), z.string(), z.number()
+   - Type inference: z.infer<typeof schema>
+   - Schema composition and nesting
+   - Runtime validation vs compile-time types
+
+3. **Generics Basics**
+   - Generic functions: function identity<T>(arg: T): T
+   - Generic types: Array<T>, Promise<T>
+   - Constraining generics: <T extends BaseType>
+   - When to use generics vs union types
+
+4. **Type vs Interface**
+   - We prefer types for most definitions
+   - Interfaces only for external API contracts
+   - Type aliases for unions and intersections
+   - When interface extension makes sense
+
+5. **Strict Mode**
+   - strictNullChecks: null/undefined handling
+   - noImplicitAny: explicit type annotations
+   - strictFunctionTypes: function parameter checking
+   - Why strict mode catches bugs early
 
 **What I Should NOT Learn Right Now (Out of Scope):**
 - Advanced utility types (Pick, Omit, Partial) - Phase 2
@@ -732,11 +905,35 @@ You are my learning coach for the AI Agentic Platform codebase.
 **Track:** Backend
 
 **What I Need to Learn (In Scope):**
-- Elysia routing and prefix groups
-- Middleware and plugin system (betterAuth, cors)
-- Request validation with Zod schemas
-- Error handling with status() function
-- Guard for authentication
+1. **Elysia Routing and Prefix Groups**
+   - Creating route modules: new Elysia({ prefix: "/path" })
+   - HTTP methods: .get(), .post(), .put(), .delete()
+   - Path parameters: /bots/:id
+   - Organizing routes into separate files
+
+2. **Middleware and Plugin System**
+   - Using plugins: .use(betterAuth), .use(cors())
+   - Plugin ordering and chaining
+   - Built-in plugins vs custom plugins
+   - How plugins modify context
+
+3. **Request Validation with Zod**
+   - Body validation: { body: createBotSchema }
+   - Path params validation: { params: t.Object({ id: t.String() }) }
+   - Query params validation: { query: listQuerySchema }
+   - Accessing validated data in handlers
+
+4. **Error Handling**
+   - Returning errors: return status(404, { detail: "Not found" })
+   - Common status codes and when to use them
+   - Structured error responses
+   - Global error handling
+
+5. **Guard for Authentication**
+   - .guard({ auth: true }) for protected routes
+   - Accessing user context from auth
+   - Combining guards with other middleware
+   - Public vs protected route patterns
 
 **What I Should NOT Learn Right Now (Out of Scope):**
 - Custom plugin development - Phase 2
@@ -795,11 +992,35 @@ You are my learning coach for the AI Agentic Platform codebase.
 **Track:** Backend
 
 **What I Need to Learn (In Scope):**
-- Basic query patterns: db.query.table.findMany(), findFirst()
-- Insert/update: db.insert(table).values({...}), db.update(table).set({...})
-- Always filter by organizationId for multi-tenancy
-- Migration workflow: bun db:generate -- name, bun db:migrate
-- Select specific columns for performance
+1. **Reading Data**
+   - findMany(): db.query.bot.findMany({ where: eq(bot.organizationId, orgId) })
+   - findFirst(): db.query.bot.findFirst({ where: eq(bot.id, botId) })
+   - Filtering with eq, and, or operators
+   - Ordering and limiting results
+
+2. **Creating and Updating Data**
+   - Insert: db.insert(bot).values({ name, organizationId, ... })
+   - Update: db.update(bot).set({ name }).where(eq(bot.id, id))
+   - Returning inserted/updated data
+   - Handling unique constraint violations
+
+3. **Multi-Tenancy Enforcement**
+   - Always include organizationId in where clauses
+   - Adding organizationId to insert values
+   - Compound where conditions for tenant + other filters
+   - Testing that queries are properly scoped
+
+4. **Migration Workflow**
+   - Generate: bun db:generate -- migration_name
+   - Apply: bun db:migrate
+   - Reviewing SQL in migrations folder before applying
+   - Rollback strategies (manual)
+
+5. **Performance Considerations**
+   - Select specific columns: { columns: { id: true, name: true } }
+   - Avoiding SELECT * for large tables
+   - Using limit and offset for pagination
+   - Recognizing N+1 query patterns
 
 **What I Should NOT Learn Right Now (Out of Scope):**
 - Complex joins and relations - Phase 2
@@ -856,10 +1077,36 @@ You are my learning coach for the AI Agentic Platform codebase.
 **Track:** Backend, Frontend
 
 **What I Need to Learn (In Scope):**
-- Basic Zod types (string, number, boolean, object, array)
-- Type inference: type CreateBot = z.infer<typeof createBotSchema>
-- Coercion: z.coerce.string() for query params
-- Optional with defaults: z.string().optional().default("value")
+1. **Basic Zod Types**
+   - Primitives: z.string(), z.number(), z.boolean()
+   - Objects: z.object({ key: z.string() })
+   - Arrays: z.array(z.string())
+   - Enums: z.enum(["option1", "option2"])
+   - Literals: z.literal("specific_value")
+
+2. **Type Inference**
+   - Extracting types: type CreateBot = z.infer<typeof createBotSchema>
+   - Using inferred types in function signatures
+   - Keeping schema and type in sync automatically
+   - Why runtime validation + compile-time types matter
+
+3. **Coercion for Type Conversion**
+   - z.coerce.number() for query params that come as strings
+   - z.coerce.boolean() for "true"/"false" strings
+   - When to use coercion vs strict parsing
+   - Common coercion pitfalls
+
+4. **Optional and Default Values**
+   - .optional() for nullable fields
+   - .default("value") for default values
+   - .nullable() vs .optional() differences
+   - Combining: z.string().optional().default("default")
+
+5. **Common Pitfalls**
+   - Forgetting to parse/validate input
+   - Coercion surprises (e.g., coerce.number("abc") = NaN)
+   - Schema mismatch between frontend and backend
+   - Over-constraining schemas
 
 **What I Should NOT Learn Right Now (Out of Scope):**
 - Refinements and transforms - Phase 2
@@ -919,11 +1166,36 @@ You are my learning coach for the AI Agentic Platform codebase.
 **Track:** Python
 
 **What I Need to Learn (In Scope):**
-- FastAPI routing and path parameters
-- Pydantic model validation for request/response
-- Async/await patterns for endpoints
-- HTTPException for error responses
-- SSE streaming with StreamingResponse
+1. **FastAPI Routing**
+   - Creating routers: router = APIRouter(prefix="/chat")
+   - HTTP methods: @router.get(), @router.post()
+   - Path parameters: /chat/{chat_id}
+   - Query parameters: ?limit=10&offset=0
+   - Organizing routes into separate files
+
+2. **Pydantic Model Validation**
+   - Request body validation: def create(request: CreateRequest)
+   - Response models: response_model=BotResponse
+   - Automatic validation and error responses
+   - Nested models and complex structures
+
+3. **Async/Await Patterns**
+   - Async endpoints: async def process_message(...)
+   - Awaiting database and HTTP calls
+   - Concurrent operations with asyncio.gather()
+   - When sync endpoints are acceptable
+
+4. **Error Handling with HTTPException**
+   - Raising errors: raise HTTPException(status_code=404, detail="Not found")
+   - Common status codes and when to use them
+   - Structured error responses
+   - Handling validation errors
+
+5. **SSE Streaming**
+   - StreamingResponse for real-time data
+   - Async generators for yielding chunks
+   - Content-Type: text/event-stream
+   - Handling client disconnection
 
 **What I Should NOT Learn Right Now (Out of Scope):**
 - Dependency injection system - Phase 2
@@ -981,10 +1253,35 @@ You are my learning coach for the AI Agentic Platform codebase.
 **Track:** Python
 
 **What I Need to Learn (In Scope):**
-- BaseModel and field definitions
-- Basic validation: Field(min_length=1, max_length=100)
-- Serialization: model_dump(), model_dump_json()
-- Optional fields and defaults
+1. **BaseModel and Field Definitions**
+   - Creating models: class ChatRequest(BaseModel): message: str
+   - Type annotations for fields
+   - Nested models: class Chat(BaseModel): messages: list[Message]
+   - Model inheritance
+
+2. **Basic Validation with Field()**
+   - String constraints: Field(min_length=1, max_length=100)
+   - Numeric constraints: Field(ge=0, le=100)
+   - Required vs optional: Field(default=None)
+   - Field descriptions for documentation
+
+3. **Serialization**
+   - model_dump(): convert to dictionary
+   - model_dump_json(): convert to JSON string
+   - Excluding fields: model_dump(exclude={"password"})
+   - Aliasing fields for API compatibility
+
+4. **Optional Fields and Defaults**
+   - Optional[str] for nullable fields
+   - Default values: name: str = "default"
+   - Field(default_factory=list) for mutable defaults
+   - None vs missing field distinction
+
+5. **Common Pitfalls**
+   - Mutable default values (use default_factory)
+   - Forgetting to validate before use
+   - Model vs dict confusion
+   - Case sensitivity in field names
 
 **What I Should NOT Learn Right Now (Out of Scope):**
 - Custom validators (field_validator, model_validator) - Phase 2
@@ -1041,10 +1338,35 @@ You are my learning coach for the AI Agentic Platform codebase.
 **Track:** Python
 
 **What I Need to Learn (In Scope):**
-- LangChain basics: chains, prompts, models
-- Chat models and message types (HumanMessage, AIMessage)
-- Basic LangGraph concepts: nodes, edges, state
-- Streaming responses
+1. **LangChain Basics**
+   - What chains are and why they're useful
+   - Prompt templates: ChatPromptTemplate.from_messages()
+   - Chaining operations with | operator (LCEL)
+   - Simple chain: prompt | model | output_parser
+
+2. **Chat Models and Message Types**
+   - Chat models: ChatOpenAI, ChatGoogleGenerativeAI
+   - Message types: HumanMessage, AIMessage, SystemMessage
+   - Conversation history as list of messages
+   - Model configuration: temperature, max_tokens
+
+3. **Basic LangGraph Concepts**
+   - Nodes: functions that process state
+   - Edges: connections between nodes
+   - State: TypedDict shared across nodes
+   - StateGraph: building the workflow graph
+
+4. **Streaming Responses**
+   - .stream() for token-by-token output
+   - Async streaming with astream()
+   - Handling stream events
+   - Mapping stream to SSE format
+
+5. **Common Pitfalls**
+   - Not handling empty responses
+   - Ignoring token limits
+   - Blocking on sync calls in async context
+   - Forgetting to close streaming connections
 
 **What I Should NOT Learn Right Now (Out of Scope):**
 - Advanced state management in LangGraph - Phase 2
@@ -1102,11 +1424,35 @@ You are my learning coach for the AI Agentic Platform codebase.
 **Track:** Python
 
 **What I Need to Learn (In Scope):**
-- async/await syntax
-- asyncio.gather() for parallel operations
-- Async context managers (async with)
-- Common pitfalls: blocking the event loop with sync code
-- Testing async code with pytest-asyncio
+1. **async/await Syntax**
+   - Declaring async functions: async def fetch_data():
+   - Using await: result = await async_operation()
+   - Return values from coroutines
+   - Async generators: async def stream(): yield item
+
+2. **Parallel Operations with asyncio.gather()**
+   - Running multiple coroutines: await asyncio.gather(coro1(), coro2())
+   - Collecting results from parallel operations
+   - return_exceptions=True for graceful error handling
+   - When parallelization improves performance
+
+3. **Async Context Managers**
+   - async with for resource management
+   - Async database connections
+   - Async HTTP client sessions (httpx)
+   - Ensuring cleanup in async code
+
+4. **Common Pitfalls**
+   - Blocking the event loop with sync code (time.sleep vs asyncio.sleep)
+   - Forgetting to await coroutines
+   - Creating coroutines but not running them
+   - Mixing sync and async database libraries
+
+5. **Testing Async Code**
+   - pytest-asyncio for async test functions
+   - @pytest.mark.asyncio decorator
+   - Async fixtures
+   - Mocking async functions
 
 **What I Should NOT Learn Right Now (Out of Scope):**
 - asyncio event loop internals - Phase 2
@@ -1166,11 +1512,35 @@ You are my learning coach for the AI Agentic Platform codebase.
 **Track:** Frontend
 
 **What I Need to Learn (In Scope):**
-- Functional components and JSX syntax
-- useState for local state
-- useEffect for side effects
-- Props and children patterns
-- Conditional rendering
+1. **Functional Components and JSX**
+   - Component structure: function Component() { return <div /> }
+   - JSX syntax: expressions in {}, className vs class
+   - Fragment syntax: <> ... </> or <React.Fragment>
+   - Component composition and nesting
+
+2. **useState for Local State**
+   - Declaring state: const [value, setValue] = useState(initial)
+   - Updating state: setValue(newValue) or setValue(prev => prev + 1)
+   - State for forms, toggles, counters
+   - Multiple state variables vs single object
+
+3. **useEffect for Side Effects**
+   - Effect structure: useEffect(() => { ... }, [deps])
+   - Dependency array: when to include values
+   - Cleanup functions: return () => { cleanup }
+   - Common use cases: fetching data, subscriptions
+
+4. **Props and Children Patterns**
+   - Passing props: <Component name="value" />
+   - Destructuring props: function Component({ name })
+   - Children prop: <Wrapper>{children}</Wrapper>
+   - Default props and TypeScript types
+
+5. **Conditional Rendering**
+   - Ternary: {condition ? <A /> : <B />}
+   - Short-circuit: {condition && <Component />}
+   - Early returns in component body
+   - Rendering lists with .map()
 
 **What I Should NOT Learn Right Now (Out of Scope):**
 - useReducer, useContext - Phase 2
@@ -1229,10 +1599,35 @@ You are my learning coach for the AI Agentic Platform codebase.
 **Track:** Frontend
 
 **What I Need to Learn (In Scope):**
-- Server vs Client Components
-- File-based routing (page.tsx, layout.tsx)
-- "use client" directive for client components
-- Basic data fetching patterns
+1. **Server vs Client Components**
+   - Server Components: default, run on server, no interactivity
+   - Client Components: "use client" directive, run in browser
+   - When to use each: interactive = client, static = server
+   - Mixing server and client components
+
+2. **File-Based Routing**
+   - page.tsx: defines a route (/app/chat/page.tsx = /chat)
+   - layout.tsx: shared UI wrapper for routes
+   - Nested layouts and route groups
+   - Special files: loading.tsx, error.tsx, not-found.tsx
+
+3. **"use client" Directive**
+   - Adding "use client" at top of file
+   - When required: useState, useEffect, event handlers
+   - Client component boundaries
+   - Importing server components into client components
+
+4. **Basic Data Fetching**
+   - Server Components: direct async/await in component
+   - Fetch in Server Components (cached by default)
+   - When to fetch on server vs client
+   - Passing fetched data as props
+
+5. **Common Pitfalls**
+   - Using hooks in Server Components (not allowed)
+   - Forgetting "use client" for interactive components
+   - Over-using client components (reduces performance)
+   - Not understanding the server/client boundary
 
 **What I Should NOT Learn Right Now (Out of Scope):**
 - Middleware for auth - Phase 2
@@ -1291,10 +1686,35 @@ You are my learning coach for the AI Agentic Platform codebase.
 **Track:** Frontend
 
 **What I Need to Learn (In Scope):**
-- Creating Zustand stores: create((set) => ({...}))
-- Using stores in components with hooks
-- Async actions for API calls
-- Zustand vs SWR: when to use each
+1. **Creating Zustand Stores**
+   - Basic store: create((set) => ({ count: 0, increment: () => set(state => ({ count: state.count + 1 })) }))
+   - Store with TypeScript types
+   - Organizing stores in separate files
+   - Naming conventions: useTierStore, useChatStore
+
+2. **Using Stores in Components**
+   - Selecting state: const count = useStore(state => state.count)
+   - Selecting actions: const increment = useStore(state => state.increment)
+   - Avoiding unnecessary re-renders with selectors
+   - Subscribing to multiple values
+
+3. **Async Actions for API Calls**
+   - Async action: fetchData: async () => { const data = await api(); set({ data }) }
+   - Handling loading states
+   - Error handling in async actions
+   - Combining with API client
+
+4. **Zustand vs SWR**
+   - Zustand: client state (UI state, form data, modals)
+   - SWR: server state (fetched data, caching, revalidation)
+   - When to use each in our platform
+   - Combining Zustand and SWR
+
+5. **Common Pitfalls**
+   - Selecting entire store (causes unnecessary re-renders)
+   - Not using TypeScript for store types
+   - Mutating state directly instead of using set()
+   - Overusing global state for local concerns
 
 **What I Should NOT Learn Right Now (Out of Scope):**
 - Persisting state to localStorage - Phase 2
@@ -1352,11 +1772,35 @@ You are my learning coach for the AI Agentic Platform codebase.
 **Track:** Frontend
 
 **What I Need to Learn (In Scope):**
-- When to extract a custom hook
-- Hook rules: only call at top level, only call in React functions
-- Sharing state between components
-- Handling loading and error states
-- Return objects with state and handlers
+1. **When to Extract a Custom Hook**
+   - Reusing stateful logic across components
+   - Abstracting complex state management
+   - Encapsulating side effects
+   - Simplifying component code
+
+2. **Hook Rules**
+   - Only call hooks at the top level (not in loops, conditions)
+   - Only call hooks from React functions (components or other hooks)
+   - Always prefix with "use": useChat, useAgent
+   - Why these rules exist (hook ordering)
+
+3. **Sharing State Between Components**
+   - Lifting state up to common parent
+   - Custom hooks that manage shared logic
+   - When to use context vs props vs custom hooks
+   - Hook composition: using hooks inside hooks
+
+4. **Handling Loading and Error States**
+   - Return object pattern: { data, isLoading, error }
+   - Managing async operations in hooks
+   - Resetting error states
+   - Loading indicators in UI
+
+5. **Return Objects with State and Handlers**
+   - Returning state values and setter functions
+   - Returning event handlers
+   - TypeScript return types for hooks
+   - Destructuring hook returns in components
 
 **What I Should NOT Learn Right Now (Out of Scope):**
 - Testing custom hooks - Phase 2
@@ -1400,10 +1844,35 @@ You are my learning coach for the AI Agentic Platform codebase.
 **Track:** Common
 
 **What I Need to Learn (In Scope):**
-- Cache invalidation strategies (TTL, event-based, manual)
-- Redis data structures for caching
-- SWR pattern: stale-while-revalidate
-- When to cache vs when to always fetch fresh
+1. **Cache Invalidation Strategies**
+   - TTL (Time-To-Live): automatic expiration after set time
+   - Event-based: invalidate when data changes
+   - Manual invalidation: explicit cache clearing
+   - Choosing the right strategy for different data types
+
+2. **Redis Data Structures for Caching**
+   - Strings for simple key-value caching
+   - Hashes for structured data
+   - Sets for unique collections
+   - TTL commands: EXPIRE, SETEX
+
+3. **SWR Pattern: Stale-While-Revalidate**
+   - How SWR works: serve stale, fetch fresh
+   - useSWR hook for data fetching
+   - Revalidation triggers: focus, interval, manual
+   - Mutate for optimistic updates
+
+4. **When to Cache vs Fetch Fresh**
+   - Cache: static data, user preferences, infrequently changing data
+   - Fresh: real-time data, security-sensitive data
+   - Hybrid approaches for different data types
+   - Cost of stale data vs fetch latency
+
+5. **Common Pitfalls**
+   - Cache key collisions
+   - Forgetting to invalidate on updates
+   - Over-caching causing stale data issues
+   - Memory leaks from unbounded caches
 
 **What I Should NOT Learn Right Now (Out of Scope):**
 - Distributed caching across regions - Phase 3
@@ -1443,11 +1912,35 @@ You are my learning coach for the AI Agentic Platform codebase.
 **Track:** Common
 
 **What I Need to Learn (In Scope):**
-- Error handling in Elysia routes: status(403), status(404, { detail: "..." })
-- FastAPI HTTPException patterns
-- Structured logging format with pino
-- Log levels: debug, info, warn, error
-- What to log vs what not to log (PII, secrets)
+1. **Error Handling in Elysia (TypeScript)**
+   - Returning errors: status(404, { detail: "Not found" })
+   - Common status codes: 400, 401, 403, 404, 500
+   - Error response structure
+   - Global error handlers
+
+2. **Error Handling in FastAPI (Python)**
+   - HTTPException: raise HTTPException(status_code=404, detail="Not found")
+   - Custom exception handlers
+   - Validation error responses
+   - Background task error handling
+
+3. **Structured Logging with Pino**
+   - Logger setup and configuration
+   - Log format: JSON structured logs
+   - Adding context to logs (request ID, user ID)
+   - Child loggers for request context
+
+4. **Log Levels**
+   - debug: development details
+   - info: normal operations
+   - warn: unexpected but handled situations
+   - error: failures requiring attention
+
+5. **What to Log vs What Not to Log**
+   - Never log: passwords, tokens, PII, secrets
+   - Always log: errors, request metadata, performance metrics
+   - Redacting sensitive fields
+   - Log retention and compliance
 
 **What I Should NOT Learn Right Now (Out of Scope):**
 - Trace ID propagation across services - Phase 3
@@ -1487,11 +1980,35 @@ You are my learning coach for the AI Agentic Platform codebase.
 **Track:** Common
 
 **What I Need to Learn (In Scope):**
-- Unit vs integration vs e2e tests
-- What to mock and what not to mock
-- Testing async code
-- Testing API endpoints
-- Test fixtures and factories
+1. **Unit vs Integration vs E2E Tests**
+   - Unit: isolated function/component testing
+   - Integration: testing components working together
+   - E2E: full user flow testing
+   - When to use each type
+
+2. **What to Mock and What Not to Mock**
+   - Mock: external services, databases, APIs
+   - Don't mock: your own code under test
+   - Mock boundaries: at service/module edges
+   - Over-mocking pitfalls
+
+3. **Testing Async Code**
+   - Vitest: async/await in test functions
+   - pytest: pytest-asyncio and async fixtures
+   - Waiting for promises/coroutines
+   - Testing timeouts and race conditions
+
+4. **Testing API Endpoints**
+   - TypeScript: supertest or Elysia's test utilities
+   - Python: TestClient from FastAPI
+   - Request/response assertions
+   - Testing error cases
+
+5. **Test Fixtures and Factories**
+   - Creating test data
+   - Database fixtures and cleanup
+   - Factory functions for complex objects
+   - Shared fixtures across tests
 
 **What I Should NOT Learn Right Now (Out of Scope):**
 - Visual regression testing - Not used
