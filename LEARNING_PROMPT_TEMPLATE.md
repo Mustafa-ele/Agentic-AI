@@ -102,6 +102,60 @@ Example questions you might ask:
 
 ---
 
+## Part 5: Success Criteria (After Learning Prompt)
+
+After each learning prompt in the pathway, include measurable success criteria:
+
+```
+**Success Criteria**:
+- [ ] [Measurable outcome 1 - e.g., "Can explain X to someone else"]
+- [ ] [Measurable outcome 2 - e.g., "Can identify Y pattern in code"]
+- [ ] [Measurable outcome 3 - e.g., "Can write basic Z without looking up syntax"]
+- [ ] [Measurable outcome 4 - e.g., "Can spot common mistakes in code reviews"]
+```
+
+**Guidelines for Success Criteria:**
+- Make them **measurable** - not "understand X" but "can explain X" or "can implement X"
+- Focus on **practical skills** - what they need to do in the codebase
+- Include **code review ability** - can they spot issues in PRs?
+- Keep to **4 items** - enough to validate, not overwhelming
+
+---
+
+## Part 6: Evaluation Prompt (For Self-Assessment)
+
+After learning a concept, learners use this prompt to validate their understanding:
+
+```
+**Evaluation Prompt**:
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** [Concept Name]
+
+Please evaluate my understanding by asking me 4-5 questions that test:
+1. [Key understanding area 1]
+2. [Key understanding area 2]
+3. [Key understanding area 3]
+4. [Key understanding area 4]
+
+[Optional: Present me with code snippets or scenarios to analyze]
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+```
+
+**Guidelines for Evaluation Prompts:**
+- Test **application**, not just recall
+- Include **practical scenarios** relevant to our codebase
+- Ask for **code analysis** where appropriate
+- Provide **clear pass/fail criteria**
+
+---
+
 ## Complete Learning Prompt Example
 
 Here's a complete example combining all parts:
@@ -169,6 +223,34 @@ Please teach me about useState and useEffect in React.
 ---
 
 **Before we finish:** If any terms, concepts, or jargon used in this explanation were unclear or unfamiliar to you, please ask me to explain them in more detail. Understanding the prerequisites is important - it's encouraged to "go up" and learn the foundations before moving forward.
+```
+
+**Success Criteria**:
+- [ ] Can use useState to manage local component state
+- [ ] Can use useEffect with proper dependency arrays
+- [ ] Can identify missing dependencies in useEffect
+- [ ] Can read and understand hooks in our frontend components
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** React Hooks (useState and useEffect)
+
+Please evaluate my understanding by asking me 4-5 questions that test:
+1. My ability to use useState for different state types
+2. My understanding of useEffect dependency arrays
+3. My ability to identify issues in hook usage
+4. My knowledge of cleanup functions in useEffect
+
+Present me with 1-2 code snippets and ask me to identify any issues or explain what they do.
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
 ```
 
 ---
