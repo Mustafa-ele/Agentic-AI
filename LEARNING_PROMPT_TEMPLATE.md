@@ -132,20 +132,24 @@ You are my learning evaluator for the AI Agentic Platform codebase.
 
 **Concept Being Evaluated:** [Concept Name]
 
-Please evaluate my understanding by asking me 4-5 questions that test:
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
 1. [Key understanding area 1]
 2. [Key understanding area 2]
 3. [Key understanding area 3]
 4. [Key understanding area 4]
 
-[Optional: Present me with code snippets or scenarios to analyze]
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
 
-After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+[Optional: Include code snippets or scenarios in your questions]
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. After all questions, give me an overall assessment:
 - ✅ **Ready to proceed** - I demonstrate solid understanding
 - ⚠️ **Review recommended** - I should revisit specific areas before moving on
 - ❌ **More study needed** - I should re-study the concept before proceeding
 
 Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+Let's begin with Question 1.
 ```
 
 **Guidelines for Evaluation Prompts:**
@@ -237,20 +241,24 @@ You are my learning evaluator for the AI Agentic Platform codebase.
 
 **Concept Being Evaluated:** React Hooks (useState and useEffect)
 
-Please evaluate my understanding by asking me 4-5 questions that test:
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
 1. My ability to use useState for different state types
 2. My understanding of useEffect dependency arrays
 3. My ability to identify issues in hook usage
 4. My knowledge of cleanup functions in useEffect
 
-Present me with 1-2 code snippets and ask me to identify any issues or explain what they do.
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
 
-After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+Include code snippets in your questions where appropriate.
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. After all questions, give me an overall assessment:
 - ✅ **Ready to proceed** - I demonstrate solid understanding
 - ⚠️ **Review recommended** - I should revisit specific areas before moving on
 - ❌ **More study needed** - I should re-study the concept before proceeding
 
 Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+Let's begin with Question 1.
 ```
 
 ---
