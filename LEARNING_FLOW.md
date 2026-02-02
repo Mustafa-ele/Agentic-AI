@@ -177,9 +177,23 @@
 4. Paste into ChatGPT/Claude
 5. Follow the guided learning
 6. Ask for clarification on any unclear terms
+7. Check off items in the Success Criteria as you master them
 ```
 
-### Step 2: Code Literacy Practice
+### Step 2: Self-Evaluation (NEW)
+```
+1. After completing the learning prompt, review the Success Criteria
+2. If you can check off all items confidently, proceed to evaluation
+3. Copy the Evaluation Prompt for that concept
+4. Paste into ChatGPT/Claude
+5. Answer the questions honestly
+6. Based on your assessment:
+   - ✅ Ready to proceed → Move to next concept
+   - ⚠️ Review recommended → Revisit specific areas
+   - ❌ More study needed → Re-study the concept
+```
+
+### Step 3: Code Literacy Practice
 ```
 1. Open CODE_LITERACY_V2.md
 2. Find the relevant framework section
@@ -189,7 +203,7 @@
 6. Get feedback on your understanding
 ```
 
-### Step 3: Track-Specific Deep Dive
+### Step 4: Track-Specific Deep Dive
 ```
 1. Open TRACK_*.md for your track
 2. Study the patterns section
@@ -197,7 +211,7 @@
 4. Reference actual codebase files mentioned
 ```
 
-### Step 4: AI-SDLC Practice
+### Step 5: AI-SDLC Practice
 ```
 1. Read AI_DRIVEN_SDLC.md
 2. Practice the 13 moves

@@ -176,6 +176,36 @@ Teach me microservices with practical examples relevant to this AI orchestration
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
 ```
 
+**Success Criteria**:
+- [ ] Can explain the purpose of each of the 8 services in our platform
+- [ ] Can identify when to use REST vs NATS for service communication
+- [ ] Can describe data isolation principles and why shared databases are avoided
+- [ ] Can recognize a "distributed monolith" anti-pattern in code reviews
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** Microservices Architecture
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My ability to explain when to split functionality into separate services
+2. My understanding of our 8 services and their responsibilities
+3. My ability to choose between REST and NATS for a given scenario
+4. My understanding of data isolation and why services shouldn't share databases
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+Let's begin with Question 1.
+```
+
 ---
 
 ## 2. Multi-Tenancy
@@ -257,6 +287,38 @@ Teach me multi-tenancy with code examples showing correct vs incorrect query pat
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
+```
+
+**Success Criteria**:
+- [ ] Can explain why multi-tenancy is critical for SaaS security
+- [ ] Can write a database query that correctly filters by organizationId
+- [ ] Can identify missing tenant filters in code reviews
+- [ ] Can describe how tenant context flows from authentication to database
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** Multi-Tenancy
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My understanding of why organizationId isolation is critical
+2. My ability to spot missing tenant filters in code snippets
+3. My knowledge of how tenant context flows through the system
+4. My ability to identify cross-tenant data leakage risks
+
+Include 1-2 code snippets in your questions and ask me to identify if they are secure or have tenant isolation issues.
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+Let's begin with Question 1.
 ```
 
 ---
@@ -342,6 +404,38 @@ Teach me event-driven architecture with examples relevant to our AI platform.
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
+```
+
+**Success Criteria**:
+- [ ] Can explain the difference between request-response and event-driven patterns
+- [ ] Can describe when to use NATS vs Redis Streams vs SSE
+- [ ] Can explain basic NATS JetStream concepts (subjects, streams, consumers)
+- [ ] Can identify when REST is inappropriate for a given scenario
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** Event-Driven Architecture
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My ability to choose between REST, NATS, Redis Streams, and SSE for different scenarios
+2. My understanding of NATS JetStream fundamentals
+3. My understanding of Redis Streams and consumer groups
+4. My knowledge of SSE and when it's appropriate
+
+In your questions, present 2-3 scenarios and ask me which communication pattern I would use and why.
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+Let's begin with Question 1.
 ```
 
 ---
@@ -432,6 +526,38 @@ Teach me RESTful API design with examples of good vs bad patterns.
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
 ```
 
+**Success Criteria**:
+- [ ] Can choose the correct HTTP method for a given operation
+- [ ] Can select the appropriate status code for different response scenarios
+- [ ] Can design RESTful resource URLs following naming conventions
+- [ ] Can define a Zod schema for request validation
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** API Design (RESTful)
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My ability to choose correct HTTP methods (GET, POST, PUT, DELETE)
+2. My ability to select appropriate status codes for different scenarios
+3. My understanding of RESTful naming conventions
+4. My ability to design request/response validation with Zod
+
+In your questions, present 2-3 API design scenarios and ask me to design the endpoint, including method, URL, and expected status codes.
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+Let's begin with Question 1.
+```
+
 ---
 
 ## 5. Authentication & Authorization (RBAC)
@@ -517,6 +643,38 @@ Teach me authentication and RBAC with code examples for checking permissions.
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
+```
+
+**Success Criteria**:
+- [ ] Can explain the difference between authentication and authorization
+- [ ] Can describe how session-based authentication works with HTTP-only cookies
+- [ ] Can implement role checks in route handlers (Admin vs User)
+- [ ] Can verify team membership before granting resource access
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** Authentication & Authorization (RBAC)
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My understanding of session-based authentication
+2. My ability to distinguish between Admin and User role permissions
+3. My knowledge of team-based permission scoping
+4. My ability to implement proper permission checks in code
+
+In your questions, present 1-2 code snippets and ask me to identify authentication/authorization issues or implement missing checks.
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+Let's begin with Question 1.
 ```
 
 ---
@@ -606,6 +764,41 @@ Teach me database design with Drizzle ORM examples.
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
 ```
 
+**Success Criteria**:
+- [ ] Can design a basic relational schema with proper relationships
+- [ ] Can write Drizzle queries for CRUD operations
+- [ ] Always includes organizationId in queries without prompting
+- [ ] Can execute the migration workflow (generate → migrate)
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** Database Design & ORM
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My ability to design a basic relational schema
+2. My knowledge of Drizzle query patterns (findMany, findFirst, insert, update)
+3. My understanding of multi-tenancy in database queries
+4. My knowledge of the migration workflow
+
+In your questions, present a scenario requiring a new table/feature and ask me to:
+- Design the schema
+- Write the Drizzle queries
+- Explain how I would handle migrations
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+Let's begin with Question 1.
+```
+
 ---
 
 ## 7. Async Programming & Concurrency
@@ -689,6 +882,41 @@ Provide side-by-side examples in Python and TypeScript.
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
+```
+
+**Success Criteria**:
+- [ ] Can write async/await code in both Python and TypeScript
+- [ ] Can use Promise.all() / asyncio.gather() for parallel operations
+- [ ] Can handle errors properly in async code
+- [ ] Can identify when async provides benefit vs when it doesn't
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** Async Programming & Concurrency
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My ability to write async/await code in Python or TypeScript
+2. My understanding of parallel operations with Promise.all() or asyncio.gather()
+3. My ability to handle errors in async code
+4. My knowledge of when async is beneficial vs unnecessary
+
+In your questions, present 1-2 code snippets and ask me to:
+- Convert sync code to async
+- Identify blocking operations that should be async
+- Fix error handling issues
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+Let's begin with Question 1.
 ```
 
 ---
@@ -775,6 +1003,40 @@ Show code for both server-side streaming and client-side consumption.
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
+```
+
+**Success Criteria**:
+- [ ] Can explain the difference between SSE and WebSockets
+- [ ] Can describe the SSE event format (data, event, id fields)
+- [ ] Can implement a basic SSE endpoint in FastAPI
+- [ ] Can consume SSE events in React/Next.js
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** Streaming (SSE)
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My understanding of SSE vs WebSockets trade-offs
+2. My knowledge of the SSE event format and protocol
+3. My ability to implement server-side streaming
+4. My ability to consume SSE events on the client
+
+In your questions, present a scenario (e.g., streaming AI responses) and ask me to:
+- Explain how I would implement the server-side streaming
+- Explain how the client would consume and display the stream
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+Let's begin with Question 1.
 ```
 
 ---
@@ -867,6 +1129,41 @@ Show examples aligned with our Elysia route patterns.
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
 ```
 
+**Success Criteria**:
+- [ ] Can define TypeScript types for function parameters and return values
+- [ ] Can create Zod schemas and infer types from them
+- [ ] Can use basic generics for reusable functions
+- [ ] Understands strict mode implications for null/undefined handling
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** TypeScript Type System
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My ability to define basic types (primitives, objects, arrays, unions)
+2. My understanding of Zod schema definition and type inference
+3. My ability to use generics for type-safe functions
+4. My knowledge of strict mode and null safety
+
+In your questions, present 1-2 code snippets with type errors and ask me to:
+- Identify the type issues
+- Fix them with proper type annotations
+- Explain why strict mode catches these errors
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+Let's begin with Question 1.
+```
+
 ---
 
 ## 17. Elysia Framework
@@ -954,6 +1251,42 @@ Use our bot.route.ts pattern as reference.
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
 ```
 
+**Success Criteria**:
+- [ ] Can create Elysia routes with proper prefix and HTTP methods
+- [ ] Can use plugins and middleware (betterAuth, cors)
+- [ ] Can implement request validation with Zod schemas
+- [ ] Can return proper error responses with status codes
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** Elysia Framework
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My ability to create route modules with prefixes and HTTP methods
+2. My understanding of the plugin and middleware system
+3. My ability to implement request/response validation
+4. My knowledge of error handling and guard middleware
+
+In your questions, present a scenario requiring a new API endpoint and ask me to:
+- Structure the route module
+- Implement validation
+- Add authentication guards
+- Handle errors properly
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+Let's begin with Question 1.
+```
+
 ---
 
 ## 18. Drizzle ORM
@@ -1037,6 +1370,41 @@ Show examples of common query patterns.
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
+```
+
+**Success Criteria**:
+- [ ] Can write Drizzle queries for reading, creating, updating data
+- [ ] Always includes organizationId filter in queries
+- [ ] Can execute migration workflow (generate, migrate)
+- [ ] Can select specific columns for performance optimization
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** Drizzle ORM
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My ability to write findMany, findFirst, insert, and update queries
+2. My understanding of multi-tenancy enforcement in queries
+3. My knowledge of the migration workflow
+4. My ability to optimize queries by selecting specific columns
+
+In your questions, present a data access scenario and ask me to:
+- Write the Drizzle query
+- Ensure tenant isolation is correct
+- Identify any N+1 query issues
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+Let's begin with Question 1.
 ```
 
 ---
@@ -1124,6 +1492,41 @@ Show schema examples for API validation.
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
+```
+
+**Success Criteria**:
+- [ ] Can create Zod schemas for objects, arrays, and primitives
+- [ ] Can infer TypeScript types from Zod schemas
+- [ ] Can use coercion for query parameter conversion
+- [ ] Can define optional fields with defaults
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** Zod Validation
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My ability to create Zod schemas for various data types
+2. My understanding of type inference with z.infer
+3. My knowledge of coercion for type conversion
+4. My ability to handle optional fields and defaults
+
+In your questions, present an API request/response scenario and ask me to:
+- Define the Zod schema
+- Show how to infer the TypeScript type
+- Handle edge cases (optional fields, coercion)
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+Let's begin with Question 1.
 ```
 
 ---
@@ -1215,6 +1618,41 @@ Show examples relevant to AI chat services.
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
 ```
 
+**Success Criteria**:
+- [ ] Can create FastAPI routes with path and query parameters
+- [ ] Can use Pydantic models for request/response validation
+- [ ] Can write async endpoints for I/O operations
+- [ ] Can handle errors with HTTPException and proper status codes
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** FastAPI Framework
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My ability to create routes with path and query parameters
+2. My understanding of Pydantic model validation
+3. My ability to write async endpoints
+4. My knowledge of error handling with HTTPException
+
+In your questions, present an API endpoint scenario and ask me to:
+- Define the route with proper method and parameters
+- Create the Pydantic request/response models
+- Implement error handling
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+Let's begin with Question 1.
+```
+
 ---
 
 ## 22. Pydantic
@@ -1298,6 +1736,41 @@ Show examples for AI agent request/response models.
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
+```
+
+**Success Criteria**:
+- [ ] Can create Pydantic BaseModel with typed fields
+- [ ] Can use Field() for validation constraints
+- [ ] Can serialize models with model_dump and model_dump_json
+- [ ] Can handle optional fields and default values correctly
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** Pydantic
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My ability to create BaseModel classes with typed fields
+2. My understanding of Field() validation constraints
+3. My ability to serialize and deserialize models
+4. My knowledge of optional fields and defaults
+
+In your questions, present a data model scenario and ask me to:
+- Define the Pydantic model
+- Add appropriate validation constraints
+- Show serialization usage
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+Let's begin with Question 1.
 ```
 
 ---
@@ -1386,6 +1859,41 @@ Show examples of both simple chains and graph-based workflows.
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
 ```
 
+**Success Criteria**:
+- [ ] Can create simple LangChain chains with LCEL (prompt | model | parser)
+- [ ] Can work with chat models and message types (Human, AI, System)
+- [ ] Can describe basic LangGraph concepts (nodes, edges, state)
+- [ ] Can implement streaming responses with .stream() or .astream()
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** LangChain & LangGraph
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My ability to create simple chains using LCEL syntax
+2. My understanding of chat models and message types
+3. My knowledge of LangGraph nodes, edges, and state
+4. My ability to implement streaming responses
+
+In your questions, present an AI agent scenario and ask me to:
+- Design a simple chain or graph structure
+- Explain the message flow
+- Describe how streaming would work
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+Let's begin with Question 1.
+```
+
 ---
 
 ## 24. Async Python
@@ -1470,6 +1978,41 @@ Show examples of async patterns in FastAPI services.
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
+```
+
+**Success Criteria**:
+- [ ] Can write async/await functions and use await properly
+- [ ] Can run parallel operations with asyncio.gather()
+- [ ] Can use async context managers (async with)
+- [ ] Can identify code that blocks the event loop
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** Async Python
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My ability to write async functions and use await
+2. My understanding of asyncio.gather() for parallel operations
+3. My knowledge of async context managers
+4. My ability to identify blocking code
+
+In your questions, present 1-2 code snippets and ask me to:
+- Convert sync code to async
+- Identify blocking operations
+- Optimize with parallel execution
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+Let's begin with Question 1.
 ```
 
 ---
@@ -1561,6 +2104,41 @@ Show examples aligned with our chat interface patterns.
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
 ```
 
+**Success Criteria**:
+- [ ] Can create functional components with JSX
+- [ ] Can use useState for local state management
+- [ ] Can use useEffect for side effects with proper dependencies
+- [ ] Can pass props and use conditional rendering
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** React Fundamentals
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My ability to create functional components with JSX
+2. My understanding of useState for state management
+3. My knowledge of useEffect and dependency arrays
+4. My ability to use props and conditional rendering
+
+In your questions, present a UI component scenario and ask me to:
+- Create the component structure
+- Implement state management
+- Handle side effects properly
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+Let's begin with Question 1.
+```
+
 ---
 
 ## 26. Next.js App Router
@@ -1646,6 +2224,41 @@ Show examples matching our app structure.
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
+```
+
+**Success Criteria**:
+- [ ] Can explain the difference between Server and Client Components
+- [ ] Can create pages and layouts using file-based routing
+- [ ] Can use "use client" directive appropriately
+- [ ] Can implement basic data fetching in Server Components
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** Next.js App Router
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My understanding of Server vs Client Components
+2. My ability to use file-based routing (page.tsx, layout.tsx)
+3. My knowledge of when to use "use client"
+4. My ability to implement data fetching
+
+In your questions, present a page/component scenario and ask me to:
+- Decide if it should be Server or Client Component
+- Structure the file-based routing
+- Implement data fetching appropriately
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+Let's begin with Question 1.
 ```
 
 ---
@@ -1734,6 +2347,41 @@ Show examples of our tier store pattern.
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
 ```
 
+**Success Criteria**:
+- [ ] Can create a Zustand store with state and actions
+- [ ] Can use selectors to access store state in components
+- [ ] Can implement async actions for API calls
+- [ ] Can distinguish when to use Zustand vs SWR
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** State Management (Zustand)
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My ability to create Zustand stores with state and actions
+2. My understanding of selectors and avoiding unnecessary re-renders
+3. My ability to implement async actions
+4. My knowledge of when to use Zustand vs SWR
+
+In your questions, present a state management scenario and ask me to:
+- Design the store structure
+- Implement actions (sync and async)
+- Explain when Zustand vs SWR would be appropriate
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+Let's begin with Question 1.
+```
+
 ---
 
 ## 30. Custom Hooks
@@ -1819,6 +2467,41 @@ Use our use-chat.ts as a reference example.
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
 ```
 
+**Success Criteria**:
+- [ ] Can identify when to extract logic into a custom hook
+- [ ] Can follow hook rules (top-level calls, "use" prefix)
+- [ ] Can return state and handlers from a custom hook
+- [ ] Can handle loading and error states in hooks
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** Custom Hooks
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My ability to identify when to extract a custom hook
+2. My understanding of hook rules and constraints
+3. My ability to design hook return values (state, handlers)
+4. My knowledge of handling loading and error states
+
+In your questions, present a component with complex logic and ask me to:
+- Identify what should be extracted into a hook
+- Design the hook interface (parameters and return values)
+- Handle loading and error states
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+Let's begin with Question 1.
+```
+
 ---
 
 # Phase 2: Deeper Knowledge
@@ -1891,6 +2574,41 @@ Include examples of caching patterns for API responses.
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them.
 ```
 
+**Success Criteria**:
+- [ ] Can choose appropriate cache invalidation strategy for different data types
+- [ ] Can use Redis data structures for caching
+- [ ] Can implement SWR pattern for client-side caching
+- [ ] Can decide when to cache vs fetch fresh data
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** Caching Strategies
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My ability to choose cache invalidation strategies
+2. My understanding of Redis data structures for caching
+3. My knowledge of SWR pattern implementation
+4. My ability to decide when caching is appropriate
+
+In your questions, present 2-3 caching scenarios and ask me to:
+- Choose the caching approach
+- Explain the invalidation strategy
+- Identify potential issues (stale data, cache stampede)
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+Let's begin with Question 1.
+```
+
 ---
 
 ## 10. Error Handling & Logging
@@ -1957,6 +2675,41 @@ Show examples of proper error handling and logging.
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them.
+```
+
+**Success Criteria**:
+- [ ] Can return proper error responses in Elysia and FastAPI
+- [ ] Can implement structured logging with appropriate log levels
+- [ ] Knows what to log and what to never log (secrets, PII)
+- [ ] Can add context to logs (request ID, user ID)
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** Error Handling & Logging
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My ability to return proper error responses in Elysia/FastAPI
+2. My understanding of structured logging with Pino
+3. My knowledge of appropriate log levels
+4. My ability to identify what should/shouldn't be logged
+
+In your questions, present error scenarios and ask me to:
+- Return the correct error response with status code
+- Add appropriate logging
+- Ensure sensitive data is not logged
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+Let's begin with Question 1.
 ```
 
 ---
@@ -2026,6 +2779,41 @@ Include examples of well-structured tests.
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them.
+```
+
+**Success Criteria**:
+- [ ] Can distinguish between unit, integration, and E2E tests
+- [ ] Can decide what to mock and what not to mock
+- [ ] Can test async code in Vitest and pytest
+- [ ] Can create test fixtures and factories
+
+**Evaluation Prompt**:
+```
+You are my learning evaluator for the AI Agentic Platform codebase.
+
+**Concept Being Evaluated:** Testing Strategies
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My understanding of when to use unit vs integration vs E2E tests
+2. My ability to decide what to mock in tests
+3. My knowledge of testing async code
+4. My ability to structure test fixtures
+
+In your questions, present a feature to test and ask me to:
+- Decide which types of tests to write
+- Identify what to mock
+- Structure the test properly
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. At the end, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+Let's begin with Question 1.
 ```
 
 ---
