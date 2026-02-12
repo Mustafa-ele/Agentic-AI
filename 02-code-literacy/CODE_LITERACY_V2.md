@@ -10,8 +10,9 @@
 2. **Then use the Code Reading Prompt** to have AI generate code for you to read and explain
 3. **Practice explaining the code** - this builds real understanding
 4. **Complete the Diff Review Exercises** to practice code review skills
+5. **Build the Track Project** (sections 1.2.1, 1.4.1, 1.6.1) to apply skills through AI pair programming
 
-**Key Principle**: AI generates code → You read and explain it → AI evaluates your understanding
+**Key Principle**: AI generates code → You read and explain it → AI evaluates your understanding → You build with AI
 
 ---
 
@@ -28,7 +29,9 @@
    ↓
 5. AI Provides Feedback on Your Understanding
    ↓
-6. Repeat with More Complex Examples
+6. Complete Track Project with AI Pair Programming
+   ↓
+7. Repeat with More Complex Examples
 ```
 
 ---
@@ -146,6 +149,63 @@ Evaluate my answers and provide feedback.
 
 ---
 
+## 1.2.1 Backend Project: Task Management API (2 hours max)
+
+> **Learning Mode:** AI Pair Programming - AI generates starter code, you complete it
+
+### Project Overview
+Build a simple Task Management API combining Elysia routing and Drizzle ORM skills learned in sections 1.1 and 1.2.
+
+**What you'll build:**
+- REST API with 5 endpoints (CRUD + status toggle)
+- Database operations with organization scoping
+- Input validation with Zod
+- Error handling patterns
+
+### Project Prompt
+```
+You are my AI pair programming partner.
+
+**Project:** Build a Task Management API
+**Time:** 2 hours max
+**Mode:** You generate starter code, I complete and extend it
+
+**Phase 1: Scaffold (30 min)**
+Generate starter code for a Task Management API with:
+- Elysia route file with 5 stub endpoints: GET /tasks, GET /tasks/:id, POST /tasks, PUT /tasks/:id, DELETE /tasks/:id
+- Drizzle schema for a `tasks` table (id, title, description, status, organizationId, createdAt, updatedAt)
+- Zod schemas for create/update validation
+
+Leave these parts incomplete for me to implement:
+- [ ] Organization scoping in GET all tasks
+- [ ] Error handling for "task not found"
+- [ ] Status validation (only allow: "todo", "in_progress", "done")
+
+**Phase 2: Complete (45 min)**
+After I complete the TODOs, review my code and:
+1. Point out any security issues
+2. Suggest one improvement
+3. Ask me to explain why organization scoping matters
+
+**Phase 3: Extend (45 min)**
+Challenge me to add these features without giving the answer:
+- A PATCH /tasks/:id/toggle endpoint that cycles status
+- Query parameter filtering: GET /tasks?status=done
+- Batch delete: DELETE /tasks with array of IDs in body
+
+Guide me with hints if I'm stuck. Review my final implementation.
+```
+
+### Self-Assessment Checklist
+After completing the project, verify:
+- [ ] All endpoints return proper status codes (200, 201, 404, 403)
+- [ ] Every query filters by organizationId
+- [ ] Zod validates all user input
+- [ ] Error messages are helpful but don't leak internals
+- [ ] Code follows patterns from sections 1.1 and 1.2
+
+---
+
 ## 1.3 React / Next.js Code Reading
 
 ### Learning Prompt
@@ -247,6 +307,65 @@ Evaluate my answers and provide feedback.
 
 ---
 
+## 1.4.1 Frontend Project: Notification Center (2 hours max)
+
+> **Learning Mode:** AI Pair Programming - AI generates starter code, you complete it
+
+### Project Overview
+Build a Notification Center component combining React/Next.js and Zustand skills learned in sections 1.3 and 1.4.
+
+**What you'll build:**
+- React component with loading/error/success states
+- Zustand store for notification management
+- Real-time updates simulation
+- Toast-style UI with animations
+
+### Project Prompt
+```
+You are my AI pair programming partner.
+
+**Project:** Build a Notification Center
+**Time:** 2 hours max
+**Mode:** You generate starter code, I complete and extend it
+
+**Phase 1: Scaffold (30 min)**
+Generate starter code for a Notification Center with:
+- Zustand store (notifications array, isLoading, error, actions: fetch, markRead, markAllRead, dismiss)
+- NotificationCenter component (shows list, has "Mark All Read" button)
+- NotificationItem component (shows message, time, read status, dismiss button)
+- Use "use client" directive appropriately
+
+Leave these parts incomplete for me to implement:
+- [ ] Loading state UI (skeleton or spinner)
+- [ ] Error state UI with retry button
+- [ ] Optimistic update when marking as read
+- [ ] Empty state when no notifications
+
+**Phase 2: Complete (45 min)**
+After I complete the TODOs, review my code and:
+1. Check for missing useEffect dependencies
+2. Point out any state mutation issues
+3. Ask me why we use optimistic updates
+
+**Phase 3: Extend (45 min)**
+Challenge me to add these features without giving the answer:
+- Badge showing unread count (subscribes to store)
+- Filter tabs: All, Unread, Read
+- Auto-dismiss notifications after 5 seconds (optional toggle)
+
+Guide me with hints if I'm stuck. Review my final implementation.
+```
+
+### Self-Assessment Checklist
+After completing the project, verify:
+- [ ] "use client" is at the top of client components
+- [ ] useEffect has correct dependency arrays
+- [ ] State is never mutated directly
+- [ ] Loading, error, and empty states all work
+- [ ] Code follows patterns from sections 1.3 and 1.4
+
+---
+
 ## 1.5 FastAPI Code Reading
 
 ### Learning Prompt
@@ -334,6 +453,65 @@ After generating the code, ask me:
 
 Evaluate my answers and provide feedback.
 ```
+
+---
+
+## 1.6.1 Python Project: Streaming Chat API (2 hours max)
+
+> **Learning Mode:** AI Pair Programming - AI generates starter code, you complete it
+
+### Project Overview
+Build a Streaming Chat API combining FastAPI and LangChain skills learned in sections 1.5 and 1.6.
+
+**What you'll build:**
+- FastAPI endpoint with SSE streaming
+- LangChain integration with provider switching
+- Pydantic models for request/response
+- Error handling and graceful degradation
+
+### Project Prompt
+```
+You are my AI pair programming partner.
+
+**Project:** Build a Streaming Chat API
+**Time:** 2 hours max
+**Mode:** You generate starter code, I complete and extend it
+
+**Phase 1: Scaffold (30 min)**
+Generate starter code for a Streaming Chat API with:
+- FastAPI app with POST /chat endpoint
+- Pydantic models: ChatRequest (message, provider, history), ChatChunk (content, done)
+- Provider factory function (returns ChatOpenAI or ChatAnthropic based on provider string)
+- Streaming response using SSE
+
+Leave these parts incomplete for me to implement:
+- [ ] Validate provider is one of: "openai", "anthropic"
+- [ ] Build message history from ChatRequest.history
+- [ ] Handle LangChain errors gracefully (return error chunk, don't crash)
+- [ ] Add "done" flag in final chunk
+
+**Phase 2: Complete (45 min)**
+After I complete the TODOs, review my code and:
+1. Check for proper async/await usage
+2. Point out any missing error handling
+3. Ask me to explain how SSE streaming works
+
+**Phase 3: Extend (45 min)**
+Challenge me to add these features without giving the answer:
+- Token counting: include token_count in each chunk
+- Timeout handling: cancel after 30 seconds
+- System prompt injection: add optional system_prompt to ChatRequest
+
+Guide me with hints if I'm stuck. Review my final implementation.
+```
+
+### Self-Assessment Checklist
+After completing the project, verify:
+- [ ] All async functions use proper await
+- [ ] Pydantic models validate input correctly
+- [ ] SSE format is correct (data: {...}\n\n)
+- [ ] Errors are caught and returned as error chunks
+- [ ] Code follows patterns from sections 1.5 and 1.6
 
 ---
 
