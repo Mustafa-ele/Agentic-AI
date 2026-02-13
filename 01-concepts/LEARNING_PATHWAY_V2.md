@@ -171,6 +171,17 @@ Our platform has 8 services:
 
 Teach me microservices with practical examples relevant to this AI orchestration platform.
 
+**Practice Scenarios:**
+After teaching me the concept, present these scenarios one at a time and ask how I would handle them:
+
+1. **Decision Scenario:** "A new feature requires storing user preferences and sending email notifications. Should this be part of Main Service, a new service, or split across services? Walk me through your reasoning."
+
+2. **Debugging Scenario:** "Service A makes a REST call to Service B, but during high load, requests timeout and the feature breaks. What's likely happening and how would you investigate?"
+
+3. **Design Scenario:** "We need to add a reporting dashboard that aggregates data from 5 different services. How would you design the data flow without creating tight coupling?"
+
+Wait for my answer to each scenario before moving to the next. Evaluate my reasoning and correct any misconceptions.
+
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
@@ -204,6 +215,17 @@ Be encouraging but honest. It's better to identify gaps now than struggle later.
 **Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
 
 Let's begin with Question 1.
+
+---
+
+**Part B: Real-World Scenarios**
+After completing the conceptual questions above, also evaluate me with these practical scenarios:
+
+1. **Service Boundary Decision:** "We're adding a feature for users to schedule automated reports. The feature needs: scheduling logic, report generation, and email delivery. Currently, Main Service handles API endpoints and Conversational Service handles AI tasks. Where would you put each part of this feature and why?"
+
+2. **Communication Pattern Choice:** "A user uploads a document that needs to be: (a) stored in MinIO, (b) vectorized for search, (c) logged for audit. Which of these should use REST calls vs NATS events? Explain your reasoning."
+
+3. **Troubleshooting Scenario:** "Users report that sometimes their chat messages aren't saved to the database, but the AI still responds. Looking at the architecture, what services are involved and where would you start investigating?"
 ```
 
 ---
@@ -284,6 +306,17 @@ You are my learning coach for the AI Agentic Platform codebase.
 
 Teach me multi-tenancy with code examples showing correct vs incorrect query patterns.
 
+**Practice Scenarios:**
+After teaching me the concept, present these scenarios one at a time and ask how I would handle them:
+
+1. **Debugging Scenario:** "A customer reports they can see another organization's documents in their search results. Here's the search query code: `db.query(documents).where(eq(documents.type, 'pdf'))`. What's wrong and how do you fix it?"
+
+2. **Design Scenario:** "We're adding a background job that sends daily summary emails to all users. How do you ensure this job respects tenant boundaries and doesn't leak data across organizations?"
+
+3. **Decision Scenario:** "A new admin feature lets support staff view any user's data for debugging. How would you implement this without breaking tenant isolation for regular users?"
+
+Wait for my answer to each scenario before moving to the next. Evaluate my reasoning and correct any misconceptions.
+
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
@@ -319,6 +352,26 @@ Be encouraging but honest. It's better to identify gaps now than struggle later.
 **Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
 
 Let's begin with Question 1.
+
+---
+
+**Part B: Real-World Scenarios**
+After completing the conceptual questions above, also evaluate me with these practical scenarios:
+
+1. **Code Review Scenario:** "Review this API endpoint code and tell me if it's secure:
+   ```typescript
+   app.get('/documents/:id', async ({ params, user }) => {
+     const doc = await db.query.documents.findFirst({
+       where: eq(documents.id, params.id)
+     });
+     return doc;
+   });
+   ```
+   What's the security issue and how would you fix it?"
+
+2. **Design Scenario:** "We're implementing a feature where users can share documents with users in OTHER organizations (cross-tenant sharing). How would you design this without breaking our tenant isolation model?"
+
+3. **Debugging Scenario:** "A scheduled job runs every night to clean up expired sessions. After deployment, we notice it's deleting sessions from ALL organizations, not just expired ones. What likely went wrong in the implementation?"
 ```
 
 ---
@@ -401,6 +454,17 @@ You are my learning coach for the AI Agentic Platform codebase.
 
 Teach me event-driven architecture with examples relevant to our AI platform.
 
+**Practice Scenarios:**
+After teaching me the concept, present these scenarios one at a time and ask how I would handle them:
+
+1. **Decision Scenario:** "A user creates a new bot, and we need to: (a) save it to database, (b) send welcome email, (c) log the audit event, (d) update analytics. Which of these should be synchronous vs event-driven? Why?"
+
+2. **Debugging Scenario:** "Users report that sometimes their document uploads succeed but don't appear in search. The upload saves to database and publishes a NATS event for vectorization. What could cause this intermittent failure?"
+
+3. **Design Scenario:** "We need to add a notification system that alerts users when their long-running AI task completes. How would you design this using our existing event infrastructure (NATS + SSE)?"
+
+Wait for my answer to each scenario before moving to the next. Evaluate my reasoning and correct any misconceptions.
+
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
@@ -436,6 +500,17 @@ Be encouraging but honest. It's better to identify gaps now than struggle later.
 **Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
 
 Let's begin with Question 1.
+
+---
+
+**Part B: Real-World Scenarios**
+After completing the conceptual questions above, also evaluate me with these practical scenarios:
+
+1. **Architecture Decision:** "The current chat implementation makes a REST call to the Conversational Service and waits for the full response before returning. Users want to see responses stream in real-time. What changes would you make to the architecture?"
+
+2. **Failure Handling:** "The Audit Trail Service is down for maintenance, but NATS events are still being published. What happens to the audit events during downtime, and how does NATS JetStream help here?"
+
+3. **Pattern Choice:** "A feature requires notifying all users in an organization when a new document is shared. Should this use: (a) REST calls to each user, (b) NATS pub/sub, or (c) Redis Streams? Explain your choice."
 ```
 
 ---
@@ -521,6 +596,17 @@ You are my learning coach for the AI Agentic Platform codebase.
 
 Teach me RESTful API design with examples of good vs bad patterns.
 
+**Practice Scenarios:**
+After teaching me the concept, present these scenarios one at a time and ask how I would handle them:
+
+1. **Design Scenario:** "Design the REST endpoints for a 'comments' feature on documents. Users can: create, edit, delete comments, reply to comments, and list all comments on a document. What endpoints would you create?"
+
+2. **Code Review Scenario:** "Review this endpoint: `POST /bots/delete/:id`. What's wrong with this design and how would you fix it?"
+
+3. **Decision Scenario:** "A feature needs to trigger a long-running AI analysis. Should this be: (a) a blocking POST that waits for completion, (b) POST that returns immediately with a job ID + polling, or (c) POST + SSE for progress updates? What factors influence your choice?"
+
+Wait for my answer to each scenario before moving to the next. Evaluate my reasoning and correct any misconceptions.
+
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
@@ -556,6 +642,17 @@ Be encouraging but honest. It's better to identify gaps now than struggle later.
 **Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
 
 Let's begin with Question 1.
+
+---
+
+**Part B: Real-World Scenarios**
+After completing the conceptual questions above, also evaluate me with these practical scenarios:
+
+1. **Endpoint Design:** "We're adding bulk operations. Design endpoints for: bulk-deleting documents, bulk-updating document status, and bulk-moving documents to a folder. How do you handle partial failures?"
+
+2. **Debugging Scenario:** "An API returns `200 OK` with `{ success: false, error: 'Not found' }`. What's wrong with this pattern and why does it cause problems for API consumers?"
+
+3. **Versioning Decision:** "We need to change the response format of `/api/bots` but existing clients depend on the old format. How would you handle this without breaking existing integrations?"
 ```
 
 ---
@@ -1124,6 +1221,24 @@ You are my learning coach for the AI Agentic Platform codebase.
 
 Show examples aligned with our Elysia route patterns.
 
+**Practice Scenarios:**
+After teaching me the concept, present these scenarios one at a time and ask how I would handle them:
+
+1. **Code Review Scenario:** "Review this type and suggest improvements:
+   ```typescript
+   type ApiResponse = {
+     data: any;
+     error: string | null;
+   };
+   ```
+   What's wrong with using `any` here and how would you fix it?"
+
+2. **Design Scenario:** "We need a type for API responses that can be either success with data OR error with message, never both. How would you model this with discriminated unions?"
+
+3. **Debugging Scenario:** "TypeScript compiles fine but at runtime we get 'Cannot read property of undefined'. The type says the property exists. What likely happened?"
+
+Wait for my answer to each scenario before moving to the next. Evaluate my reasoning and correct any misconceptions.
+
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
@@ -1162,6 +1277,17 @@ Be encouraging but honest. It's better to identify gaps now than struggle later.
 **Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
 
 Let's begin with Question 1.
+
+---
+
+**Part B: Real-World Scenarios**
+After completing the conceptual questions above, also evaluate me with these practical scenarios:
+
+1. **Type Design:** "Create a type for a bot configuration that has: required `name` and `description`, optional `temperature` (0-1), and a `provider` that must be 'openai' | 'anthropic' | 'azure'."
+
+2. **Inference Problem:** "Why does this code error? `const ids = [1, 2, 3]; ids.push('four');` And why does this work? `const ids = [1, 2, 3] as const;`"
+
+3. **Generic Usage:** "Write a generic `Result<T, E>` type that represents either success with value T or failure with error E. Show how to use it for a function that fetches a user."
 ```
 
 ---
@@ -1246,6 +1372,27 @@ You are my learning coach for the AI Agentic Platform codebase.
 
 Use our bot.route.ts pattern as reference.
 
+**Practice Scenarios:**
+After teaching me the concept, present these scenarios one at a time and ask how I would handle them:
+
+1. **Design Scenario:** "We're adding a '/projects' resource with CRUD operations plus a special 'archive' action. Design the route structure following Elysia patterns."
+
+2. **Debugging Scenario:** "This route returns 401 for authenticated users:
+   ```typescript
+   app.get('/profile', ({ user }) => ({ name: user.name }));
+   ```
+   The route doesn't use `.guard()`. What's likely missing?"
+
+3. **Code Review Scenario:** "Review this validation:
+   ```typescript
+   app.post('/users', ({ body }) => createUser(body), {
+     body: t.Object({ email: t.String() })
+   });
+   ```
+   What validation is missing for a production user creation endpoint?"
+
+Wait for my answer to each scenario before moving to the next. Evaluate my reasoning and correct any misconceptions.
+
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
@@ -1285,6 +1432,17 @@ Be encouraging but honest. It's better to identify gaps now than struggle later.
 **Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
 
 Let's begin with Question 1.
+
+---
+
+**Part B: Real-World Scenarios**
+After completing the conceptual questions above, also evaluate me with these practical scenarios:
+
+1. **Route Implementation:** "Implement an Elysia route `PUT /bots/:id` that: validates the body has `name` (string) and `config` (object), checks the user is authenticated, ensures the bot belongs to user's organization, and returns 404 if not found."
+
+2. **Error Handling:** "The frontend expects errors in format `{ error: string, code: string }`. How do you configure Elysia to return consistent error responses for validation failures, auth failures, and not-found errors?"
+
+3. **Plugin Design:** "We use `organizationId` checks in almost every route. How would you create a reusable Elysia plugin or derive that adds organizationId to the context automatically?"
 ```
 
 ---
@@ -1367,6 +1525,21 @@ You are my learning coach for the AI Agentic Platform codebase.
 
 Show examples of common query patterns.
 
+**Practice Scenarios:**
+After teaching me the concept, present these scenarios one at a time and ask how I would handle them:
+
+1. **Query Writing:** "Write a Drizzle query to get all bots for an organization that have been updated in the last 24 hours, ordered by updateDate descending."
+
+2. **Debugging Scenario:** "This query returns an empty array even though data exists:
+   ```typescript
+   db.query.bots.findMany({ where: eq(bots.organizationId, orgId), eq(bots.isActive, true) });
+   ```
+   What's wrong with the where clause?"
+
+3. **Performance Scenario:** "A query fetches 100 bots, and each bot has a creator (user) and a model. The page is slow. How would you optimize this using Drizzle's `with` relations?"
+
+Wait for my answer to each scenario before moving to the next. Evaluate my reasoning and correct any misconceptions.
+
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
@@ -1405,6 +1578,17 @@ Be encouraging but honest. It's better to identify gaps now than struggle later.
 **Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
 
 Let's begin with Question 1.
+
+---
+
+**Part B: Real-World Scenarios**
+After completing the conceptual questions above, also evaluate me with these practical scenarios:
+
+1. **Insert with Return:** "Write a Drizzle query to: insert a new document, return the inserted row, ensuring organizationId is set correctly."
+
+2. **Transaction Scenario:** "We need to: create a bot, create its default configuration, and log an audit event. If any fails, all should rollback. Show the Drizzle transaction pattern."
+
+3. **Schema Design:** "Add a `tags` table that has many-to-many relationship with documents. Show the schema definition and how to query documents with their tags."
 ```
 
 ---
@@ -1489,6 +1673,17 @@ You are my learning coach for the AI Agentic Platform codebase.
 
 Show schema examples for API validation.
 
+**Practice Scenarios:**
+After teaching me the concept, present these scenarios one at a time and ask how I would handle them:
+
+1. **Schema Design:** "Create a Zod schema for user registration: email (valid format), password (min 8 chars, must contain number), name (optional, max 100 chars), role (one of 'user', 'admin', 'viewer')."
+
+2. **Debugging Scenario:** "This schema accepts invalid data: `z.object({ age: z.number() })` accepts `{ age: '25' }`. Why and how do you make it stricter?"
+
+3. **Transform Scenario:** "API receives dates as ISO strings but we want them as Date objects in our code. How would you use Zod transforms for this?"
+
+Wait for my answer to each scenario before moving to the next. Evaluate my reasoning and correct any misconceptions.
+
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
@@ -1527,6 +1722,17 @@ Be encouraging but honest. It's better to identify gaps now than struggle later.
 **Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
 
 Let's begin with Question 1.
+
+---
+
+**Part B: Real-World Scenarios**
+After completing the conceptual questions above, also evaluate me with these practical scenarios:
+
+1. **Complex Schema:** "Create a schema for bot configuration: `name` (required string), `model` (enum of providers), `temperature` (number 0-1, default 0.7), `systemPrompt` (optional string, max 1000 chars)."
+
+2. **Validation Error:** "Zod errors are verbose. How do you customize the error message for 'email must be valid' instead of the default Zod message?"
+
+3. **Partial/Pick:** "We have a full User schema. How do you create schemas for: (a) updating user (all fields optional), (b) creating user (only email and password required)? Use Zod utilities."
 ```
 
 ---
@@ -2099,6 +2305,30 @@ You are my learning coach for the AI Agentic Platform codebase.
 
 Show examples aligned with our chat interface patterns.
 
+**Practice Scenarios:**
+After teaching me the concept, present these scenarios one at a time and ask how I would handle them:
+
+1. **Debugging Scenario:** "This component re-renders on every keystroke, making the input laggy:
+   ```tsx
+   function Form() {
+     const [data, setData] = useState({});
+     return <ExpensiveList data={data} />;
+   }
+   ```
+   What's causing unnecessary re-renders and how do you fix it?"
+
+2. **Design Scenario:** "Design a component for displaying a notification that: shows message, auto-dismisses after 5 seconds, can be manually dismissed, and animates out. What state and effects do you need?"
+
+3. **Code Review Scenario:** "Review this useEffect:
+   ```tsx
+   useEffect(() => {
+     fetchUser(userId).then(setUser);
+   }, []);
+   ```
+   What's wrong with the dependency array?"
+
+Wait for my answer to each scenario before moving to the next. Evaluate my reasoning and correct any misconceptions.
+
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
@@ -2137,6 +2367,17 @@ Be encouraging but honest. It's better to identify gaps now than struggle later.
 **Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
 
 Let's begin with Question 1.
+
+---
+
+**Part B: Real-World Scenarios**
+After completing the conceptual questions above, also evaluate me with these practical scenarios:
+
+1. **State Management:** "A modal needs to: open/close, track which tab is selected, and reset when closed. Show the state structure and handlers."
+
+2. **Effect Cleanup:** "We subscribe to a WebSocket on mount. Show the useEffect pattern with proper cleanup."
+
+3. **Optimization:** "A list of 1000 items re-renders when any item's checkbox is clicked. What are two techniques to optimize this?"
 ```
 
 ---
@@ -2221,6 +2462,17 @@ You are my learning coach for the AI Agentic Platform codebase.
 
 Show examples matching our app structure.
 
+**Practice Scenarios:**
+After teaching me the concept, present these scenarios one at a time and ask how I would handle them:
+
+1. **Routing Design:** "Design the folder structure for: `/bots` (list all), `/bots/new` (create form), `/bots/[id]` (view one), `/bots/[id]/edit` (edit form), `/bots/[id]/settings` (settings tabs)."
+
+2. **Server vs Client:** "A page shows user profile data. The data comes from an API and needs authentication headers. Should this be a Server Component or Client Component? Why?"
+
+3. **Debugging Scenario:** "'use client' component makes an API call in useEffect but the auth cookie isn't sent. What's likely wrong?"
+
+Wait for my answer to each scenario before moving to the next. Evaluate my reasoning and correct any misconceptions.
+
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
@@ -2259,6 +2511,17 @@ Be encouraging but honest. It's better to identify gaps now than struggle later.
 **Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
 
 Let's begin with Question 1.
+
+---
+
+**Part B: Real-World Scenarios**
+After completing the conceptual questions above, also evaluate me with these practical scenarios:
+
+1. **Data Fetching:** "Implement a Server Component that fetches the bot list from our API. Show error handling and loading state patterns."
+
+2. **Layout Pattern:** "Dashboard pages share a sidebar. The sidebar highlights the current section. How do you structure layouts and pass the active section?"
+
+3. **Navigation:** "After creating a bot successfully, we need to redirect to `/bots/[newId]`. Show how to do this from a Server Action vs from a Client Component."
 ```
 
 ---
@@ -2342,6 +2605,22 @@ You are my learning coach for the AI Agentic Platform codebase.
 
 Show examples of our tier store pattern.
 
+**Practice Scenarios:**
+After teaching me the concept, present these scenarios one at a time and ask how I would handle them:
+
+1. **Store Design:** "Design a Zustand store for a chat interface: messages array, isLoading, error, actions for sendMessage, clearMessages, and an addMessage for streaming chunks."
+
+2. **Debugging Scenario:** "The component re-renders when ANY store value changes, even ones it doesn't use:
+   ```tsx
+   const store = useChatStore();
+   return <div>{store.messages.length}</div>;
+   ```
+   How do you fix this?"
+
+3. **Async Pattern:** "Our store has a `fetchBots` action that calls an API. How do you handle loading state, success, and error within the store action?"
+
+Wait for my answer to each scenario before moving to the next. Evaluate my reasoning and correct any misconceptions.
+
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
@@ -2380,6 +2659,17 @@ Be encouraging but honest. It's better to identify gaps now than struggle later.
 **Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
 
 Let's begin with Question 1.
+
+---
+
+**Part B: Real-World Scenarios**
+After completing the conceptual questions above, also evaluate me with these practical scenarios:
+
+1. **Selector Optimization:** "Show how to subscribe to only the `unreadCount` from a notifications store without re-rendering on message changes."
+
+2. **Derived State:** "Messages store has all messages. We need `unreadCount` computed from messages. Should this be: (a) stored in state, (b) computed with a selector, (c) computed in component? Why?"
+
+3. **Store Composition:** "We have userStore, botsStore, and chatStore. The chat needs data from all three. How do you access multiple stores in one component efficiently?"
 ```
 
 ---
@@ -2462,6 +2752,27 @@ You are my learning coach for the AI Agentic Platform codebase.
 
 Use our use-chat.ts as a reference example.
 
+**Practice Scenarios:**
+After teaching me the concept, present these scenarios one at a time and ask how I would handle them:
+
+1. **Hook Design:** "Create a `useDebounce(value, delay)` hook that returns the debounced value. Show the implementation with proper cleanup."
+
+2. **Debugging Scenario:** "This custom hook causes infinite re-renders:
+   ```tsx
+   function useApiData(url) {
+     const [data, setData] = useState();
+     useEffect(() => {
+       fetch(url).then(r => r.json()).then(setData);
+     }, [url]);
+     return { data, refetch: () => fetch(url).then(r => r.json()).then(setData) };
+   }
+   ```
+   When used as `const { refetch } = useApiData('/api/data')` and `refetch` is in another useEffect's deps, it loops. Why?"
+
+3. **Pattern Decision:** "We need to track window size for responsive logic. Should this be: (a) inline in each component, (b) a context provider, (c) a custom hook? What are the tradeoffs?"
+
+Wait for my answer to each scenario before moving to the next. Evaluate my reasoning and correct any misconceptions.
+
 ---
 
 **Before we finish:** If any terms, concepts, or jargon in this explanation were unclear, please ask me to explain them. Understanding prerequisites is encouraged - it's good to "go up" and learn foundations before moving forward.
@@ -2500,6 +2811,17 @@ Be encouraging but honest. It's better to identify gaps now than struggle later.
 **Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
 
 Let's begin with Question 1.
+
+---
+
+**Part B: Real-World Scenarios**
+After completing the conceptual questions above, also evaluate me with these practical scenarios:
+
+1. **Implementation:** "Implement `usePagination(totalItems, pageSize)` that returns: currentPage, totalPages, nextPage(), prevPage(), goToPage(n), and the items slice indices."
+
+2. **Rules of Hooks:** "Why can't you call hooks inside conditions or loops? What error would you get and what's the underlying reason?"
+
+3. **Testing Pattern:** "How would you test a custom hook that makes API calls? What tools or patterns would you use?"
 ```
 
 ---
