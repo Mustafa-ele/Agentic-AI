@@ -170,6 +170,16 @@ You are my AI pair programming partner.
 **Time:** 2 hours max
 **Mode:** You generate starter code, I complete and extend it
 
+**Phase 0: Setup (If Needed)**
+Help me set up the project environment:
+- Check if I have the required dependencies installed (Node.js, npm/pnpm)
+- Help me create the project structure if starting fresh
+- Install required packages: elysia, drizzle-orm, zod, better-auth
+- Set up the database connection (SQLite for simplicity or PostgreSQL)
+- Create the initial configuration files
+
+Ask me about my current setup before proceeding. Skip this phase if I already have a working project.
+
 **Phase 1: Scaffold (30 min)**
 Generate starter code for a Task Management API with:
 - Elysia route file with 5 stub endpoints: GET /tasks, GET /tasks/:id, POST /tasks, PUT /tasks/:id, DELETE /tasks/:id
@@ -328,6 +338,16 @@ You are my AI pair programming partner.
 **Time:** 2 hours max
 **Mode:** You generate starter code, I complete and extend it
 
+**Phase 0: Setup (If Needed)**
+Help me set up the project environment:
+- Check if I have the required dependencies installed (Node.js, npm/pnpm)
+- Help me create a Next.js project if starting fresh (or integrate into existing)
+- Install required packages: zustand, react
+- Set up the basic project structure (components folder, stores folder)
+- Configure TypeScript if not already set up
+
+Ask me about my current setup before proceeding. Skip this phase if I already have a working project.
+
 **Phase 1: Scaffold (30 min)**
 Generate starter code for a Notification Center with:
 - Zustand store (notifications array, isLoading, error, actions: fetch, markRead, markAllRead, dismiss)
@@ -476,6 +496,16 @@ You are my AI pair programming partner.
 **Project:** Build a Streaming Chat API
 **Time:** 2 hours max
 **Mode:** You generate starter code, I complete and extend it
+
+**Phase 0: Setup (If Needed)**
+Help me set up the project environment:
+- Check if I have Python 3.10+ installed
+- Help me create a virtual environment (venv or conda)
+- Install required packages: fastapi, uvicorn, langchain, langchain-openai, langchain-anthropic, pydantic
+- Set up environment variables for API keys (OPENAI_API_KEY, ANTHROPIC_API_KEY)
+- Create the basic project structure (main.py, models/, services/)
+
+Ask me about my current setup before proceeding. Skip this phase if I already have a working project.
 
 **Phase 1: Scaffold (30 min)**
 Generate starter code for a Streaming Chat API with:
