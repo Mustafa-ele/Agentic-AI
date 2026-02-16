@@ -56,9 +56,6 @@ Course Structure:
 ```
 You are my GenAI learning coach.
 
-**Topic:** LLM Fundamentals
-**Phase:** 1 (Core)
-
 Teach me these concepts with practical examples:
 1. Tokenization - how text becomes tokens, why it matters for cost
 2. Context window - what happens when you exceed it
@@ -67,7 +64,7 @@ Teach me these concepts with practical examples:
 5. Streaming - why token-by-token is better for UX
 
 **Scope:**
-- IN: Basic mechanics, practical implications for our platform
+- IN: Basic mechanics, practical implications for building AI-powered applications
 - OUT: Transformer architecture internals, attention mechanisms, training
 
 After explaining, ask me to calculate token cost for a sample conversation.
@@ -75,6 +72,34 @@ After explaining, ask me to calculate token cost for a sample conversation.
 ---
 
 **Before we finish:** If any terms were unclear, ask me to explain them.
+```
+
+### Evaluation Prompt
+```
+You are my learning evaluator for Generative AI.
+
+**Concept Being Evaluated:** LLM Fundamentals (Tokens, Temperature, Context Window, Streaming)
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My ability to estimate token counts and calculate cost for a given conversation
+2. My understanding of when to use temperature 0 vs higher values for different tasks
+3. My ability to explain what happens when a conversation exceeds the context window
+4. My understanding of why streaming improves user experience and when it's unnecessary
+
+Include real-life scenario questions to test decision-making. For example:
+- "You're building a chatbot for a bank that answers FAQs about account policies. What temperature would you set and why? What if the same chatbot also has a 'creative writing' mode for marketing emails?"
+- "Your customer support bot handles conversations that can go 50+ messages long. The context window is 128K tokens. What strategies would you use to manage this, and at what point would you worry about cost?"
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. After all questions, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+Let's begin with Question 1.
 ```
 
 ### Code Reading Exercise: Token Cost Calculation
@@ -194,11 +219,88 @@ From `@/ai-agentic-platform-conversational-service/src/framework/prompt/ChatSyst
 
 ### Practice: Write a System Prompt
 
-Write a system prompt for a "Code Review Assistant" that:
-1. Reviews code for security issues
-2. Suggests improvements
-3. Explains findings clearly
-4. Never writes new code, only reviews
+Write a system prompt for a "Code Review Assistant" using the XML structure and Jinja2 variables shown above.
+
+Use these variable names and XML tags:
+
+```xml
+<{{assistant_name}}>
+    <identity>
+        <name>{{assistant_name}}</name>
+        <role>Code Review Assistant</role>
+    </identity>
+
+    <review_guidelines>
+        <!-- Add rules here -->
+    </review_guidelines>
+
+    <output_format>
+        <!-- Define how findings should be structured -->
+    </output_format>
+
+    <restrictions>
+        <!-- Add boundaries here -->
+    </restrictions>
+</{{assistant_name}}>
+```
+
+Available Jinja2 variables: `{{assistant_name}}`, `{{currentDateTime}}`, `{{language}}`
+
+Your prompt should instruct the assistant to:
+1. Review code for security issues
+2. Suggest improvements
+3. Explain findings clearly
+4. Never write new code, only review
+
+---
+
+## Module 1 Mini Project: Token Cost Comparison Report
+
+**Time**: ~45 minutes
+
+Build a Python script that compares token costs across providers for a given input text.
+
+**Requirements:**
+1. Accept a text input (hardcoded string is fine)
+2. Count tokens using `tiktoken` (for OpenAI models)
+3. Calculate cost for at least 3 models using their per-token pricing
+4. Print a comparison table showing: model name, input tokens, output tokens (estimate as 50% of input), and total cost
+
+```python
+# token_cost_report.py - Complete this
+
+import tiktoken
+
+PRICING = {
+    "gpt-4o":           {"input": 2.50 / 1_000_000, "output": 10.00 / 1_000_000},
+    "gpt-4-turbo":      {"input": 10.00 / 1_000_000, "output": 30.00 / 1_000_000},
+    "claude-3.5-sonnet": {"input": 3.00 / 1_000_000, "output": 15.00 / 1_000_000},
+}
+
+def count_tokens(text: str, model: str = "gpt-4o") -> int:
+    # Use tiktoken to count tokens
+    # Hint: tiktoken.encoding_for_model(model)
+    pass
+
+def generate_cost_report(text: str) -> None:
+    input_tokens = count_tokens(text)
+    output_tokens = input_tokens // 2  # Estimate
+
+    print(f"Input text: {len(text)} chars, {input_tokens} tokens")
+    print(f"Estimated output: {output_tokens} tokens")
+    print(f"\n{'Model':<22} {'Input Cost':>12} {'Output Cost':>12} {'Total':>12}")
+    print("-" * 60)
+
+    for model, prices in PRICING.items():
+        # Calculate and print costs for each model
+        pass
+
+if __name__ == "__main__":
+    sample = "Explain the difference between supervised and unsupervised learning in machine learning."
+    generate_cost_report(sample)
+```
+
+**What you'll learn:** Tokenization in practice, why model choice affects cost, how input/output pricing differs.
 
 ---
 
@@ -240,14 +342,11 @@ async for chunk in llm.astream(messages):
 ```
 You are my GenAI learning coach.
 
-**Topic:** LangChain Chat Models
-**Phase:** 1 (Core)
-
 Teach me:
-1. Message types (SystemMessage, HumanMessage, AIMessage)
-2. invoke() vs stream() vs astream()
-3. Model initialization parameters
-4. How to get token usage metadata
+1. Message types (SystemMessage, HumanMessage, AIMessage) - when to use each
+2. invoke() vs stream() vs astream() - differences and when to pick each
+3. Model initialization parameters - temperature, model name, streaming flag
+4. How to get token usage metadata from a response
 
 **Scope:**
 - IN: Basic usage, streaming, async patterns
@@ -263,6 +362,34 @@ Then ask me to explain each part.
 ---
 
 **Before we finish:** If any terms were unclear, ask me to explain them.
+```
+
+### Evaluation Prompt
+```
+You are my learning evaluator for Generative AI.
+
+**Concept Being Evaluated:** LangChain Chat Models, LCEL, and Memory
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My ability to choose between invoke(), stream(), and astream() for a given scenario
+2. My understanding of when to use SystemMessage vs HumanMessage vs AIMessage
+3. My ability to build an LCEL chain (prompt | llm | parser) and explain the data flow
+4. My understanding of how RunnableWithMessageHistory manages conversation context
+
+Include real-life scenario questions to test decision-making. For example:
+- "You're building a REST API endpoint that returns an LLM response as a single JSON object. Would you use invoke(), stream(), or astream()? Now the requirement changes — the frontend wants to show the response as it's being generated. What changes?"
+- "A developer puts the user's question in a SystemMessage and the instructions in a HumanMessage. The bot behaves unpredictably. What went wrong and how would you fix it?"
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. After all questions, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+Let's begin with Question 1.
 ```
 
 ---
@@ -421,6 +548,80 @@ def get_session_history(self, chat_id: UUID) -> BaseChatMessageHistory:
 
 ---
 
+## Module 2 Mini Project: Multi-Persona Chatbot
+
+**Time**: ~1 hour
+
+Build a chatbot that switches between different personas based on a user command, using prompt templates, LCEL, and memory.
+
+**Requirements:**
+1. Define 3 personas as system prompt templates (e.g., "tutor", "interviewer", "debugger")
+2. Use `ChatPromptTemplate` with a `{persona}` variable to swap behavior
+3. Chain it with LCEL: `prompt | llm | StrOutputParser()`
+4. Add `RunnableWithMessageHistory` so the conversation persists across turns
+
+```python
+# multi_persona_chat.py - Complete this
+
+from langchain_openai import ChatOpenAI
+from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.chat_history import InMemoryChatMessageHistory
+from langchain_core.runnables.history import RunnableWithMessageHistory
+
+PERSONAS = {
+    "tutor": "You are a patient programming tutor. Explain concepts step by step. Ask the learner questions to check understanding.",
+    "interviewer": "You are a technical interviewer. Ask one coding question at a time. Evaluate answers and give brief feedback.",
+    "debugger": "You are a debugging assistant. Ask for error messages and code snippets. Guide the user toward the fix without giving the answer directly.",
+}
+
+store = {}
+
+def get_session_history(session_id: str):
+    if session_id not in store:
+        store[session_id] = InMemoryChatMessageHistory()
+    return store[session_id]
+
+def create_chain():
+    llm = ChatOpenAI(model="gpt-4o", temperature=0, streaming=True)
+
+    prompt = ChatPromptTemplate.from_messages([
+        ("system", "{persona}"),
+        MessagesPlaceholder("chat_history"),
+        ("human", "{input}"),
+    ])
+
+    chain = prompt | llm | StrOutputParser()
+
+    # TODO: Wrap with RunnableWithMessageHistory
+    # Hint: input_messages_key="input", history_messages_key="chat_history"
+    pass
+
+async def main():
+    current_persona = "tutor"
+    runnable = create_chain()
+
+    while True:
+        user_input = input(f"\n[{current_persona}] You: ")
+
+        if user_input.startswith("/switch "):
+            new_persona = user_input.split(" ", 1)[1]
+            if new_persona in PERSONAS:
+                current_persona = new_persona
+                print(f"Switched to {current_persona} persona.")
+            else:
+                print(f"Unknown persona. Available: {', '.join(PERSONAS.keys())}")
+            continue
+
+        # TODO: Invoke the runnable with persona text and user input
+        # Hint: pass config={"configurable": {"session_id": "default"}}
+        pass
+```
+
+**What you'll learn:** Prompt templates with variables, LCEL chaining, chat history integration, how persona changes affect LLM behavior while memory persists.
+
+---
+
 # Module 3: RAG & Vector Search
 
 **Time**: ~4 hours | **Phase**: 2 (Deeper)
@@ -447,18 +648,15 @@ User Query → Embedding → Vector Search → Relevant Docs → LLM + Context �
 ```
 You are my GenAI learning coach.
 
-**Topic:** RAG (Retrieval-Augmented Generation)
-**Phase:** 2
-
 Teach me:
-1. What problem RAG solves
+1. What problem RAG solves - why LLMs alone aren't enough for domain-specific questions
 2. The RAG pipeline: embed → store → retrieve → generate
-3. Chunking strategies - why we split documents
+3. Chunking strategies - why we split documents and how chunk size affects results
 4. Embeddings - what they are and how they enable semantic search
 5. Vector databases - how they store and query embeddings
 
 **Scope:**
-- IN: Core RAG concepts, our Weaviate usage
+- IN: Core RAG concepts, vector search mechanics, practical chunking decisions
 - OUT: Fine-tuning embeddings, advanced re-ranking, evaluation metrics
 
 Generate a simple RAG example and ask me to trace the data flow.
@@ -466,6 +664,34 @@ Generate a simple RAG example and ask me to trace the data flow.
 ---
 
 **Before we finish:** If any terms were unclear, ask me to explain them.
+```
+
+### Evaluation Prompt
+```
+You are my learning evaluator for Generative AI.
+
+**Concept Being Evaluated:** RAG (Retrieval-Augmented Generation) and Vector Search
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My ability to explain the full RAG pipeline from user query to generated answer
+2. My understanding of why chunking strategy affects retrieval quality (e.g., too large vs too small)
+3. My ability to explain how embeddings enable semantic search compared to keyword search
+4. My ability to identify when RAG is the right approach vs when fine-tuning or prompt engineering would be better
+
+Include real-life scenario questions to test decision-making. For example:
+- "A legal firm wants their LLM to answer questions about their 500-page employee handbook. The current setup returns irrelevant paragraphs. Chunks are set to 2000 characters with no overlap. What would you change and why?"
+- "A user asks 'What is the refund policy?' and the retriever returns 3 chunks: one about shipping, one about returns, and one about payment methods. The LLM still gives a confident but wrong answer. What went wrong in the pipeline and how would you fix it?"
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. After all questions, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+Let's begin with Question 1.
 ```
 
 ---
@@ -562,6 +788,79 @@ async def _stream_rag(self, llm, templates, guardrails_text):
 
 ---
 
+## Module 3 Mini Project: FAQ Bot with In-Memory RAG
+
+**Time**: ~1 hour
+
+Build a simple RAG-powered FAQ bot using FAISS (in-memory vector store) and a small set of hardcoded documents.
+
+**Requirements:**
+1. Create a list of 5-6 FAQ documents as plain strings
+2. Split them into chunks, embed them, and store in FAISS
+3. Build a RAG chain: retrieve relevant docs → inject as context → generate answer
+4. The bot should answer questions based only on the provided FAQs
+
+```python
+# faq_rag_bot.py - Complete this
+
+from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+from langchain_community.vectorstores import FAISS
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.runnables import RunnablePassthrough
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+FAQ_DOCUMENTS = [
+    "Our office hours are Monday to Friday, 9 AM to 6 PM GST. We are closed on weekends and public holidays.",
+    "To reset your password, go to the login page and click 'Forgot Password'. Enter your registered email and follow the link sent to your inbox.",
+    "We accept Visa, MasterCard, and bank transfers. Credit card payments are processed instantly. Bank transfers take 2-3 business days.",
+    "Free shipping is available for orders above $50. Standard shipping costs $5.99 and takes 5-7 business days.",
+    "To return a product, contact support within 14 days of delivery. Items must be unused and in original packaging.",
+    "Our API rate limit is 100 requests per minute per API key. Contact support to request a higher limit for production use.",
+]
+
+def build_retriever():
+    splitter = RecursiveCharacterTextSplitter(chunk_size=200, chunk_overlap=20)
+    # TODO: Split FAQ_DOCUMENTS into chunks
+    # TODO: Create FAISS vector store from chunks using OpenAIEmbeddings
+    # TODO: Return as retriever with k=2
+    pass
+
+def build_rag_chain(retriever):
+    llm = ChatOpenAI(model="gpt-4o", temperature=0)
+
+    prompt = ChatPromptTemplate.from_messages([
+        ("system", "Answer the question using ONLY the context below. If the context doesn't contain the answer, say 'I don't have information about that.'\n\nContext:\n{context}"),
+        ("human", "{question}"),
+    ])
+
+    # TODO: Build the RAG chain using LCEL
+    # Hint: {"context": retriever | format_docs, "question": RunnablePassthrough()} | prompt | llm | StrOutputParser()
+    pass
+
+def format_docs(docs):
+    return "\n\n".join(doc.page_content for doc in docs)
+
+if __name__ == "__main__":
+    retriever = build_retriever()
+    chain = build_rag_chain(retriever)
+
+    questions = [
+        "What are your office hours?",
+        "How do I reset my password?",
+        "What is the return policy?",
+        "Do you offer same-day delivery?",  # Not in FAQs - should say "I don't know"
+    ]
+
+    for q in questions:
+        print(f"Q: {q}")
+        print(f"A: {chain.invoke(q)}\n")
+```
+
+**What you'll learn:** Document chunking, embedding and vector storage, retrieval-augmented generation pipeline, how context grounding prevents hallucination.
+
+---
+
 # Module 4: LangGraph Workflows
 
 **Time**: ~5 hours | **Phase**: 1 (Core for Non-Conversational)
@@ -587,9 +886,6 @@ LangGraph is a framework for building **stateful, multi-step AI workflows** as g
 ```
 You are my GenAI learning coach.
 
-**Topic:** LangGraph Fundamentals
-**Phase:** 1 (Core for Non-Conversational Service)
-
 Teach me:
 1. StateGraph - what it is and how to create one
 2. State - TypedDict pattern for defining shared state
@@ -611,6 +907,34 @@ Then ask me to:
 ---
 
 **Before we finish:** If any terms were unclear, ask me to explain them.
+```
+
+### Evaluation Prompt
+```
+You are my learning evaluator for Generative AI.
+
+**Concept Being Evaluated:** LangGraph Workflows (StateGraph, Nodes, Edges, Conditional Routing)
+
+Please evaluate my understanding by asking 4-5 questions one at a time. These questions should test:
+1. My ability to define a TypedDict state for a given real-world scenario
+2. My understanding of when to use sequential edges vs conditional edges
+3. My ability to trace state changes step by step through a multi-node graph
+4. My decision-making on when a workflow needs conditional routing vs a simple linear pipeline
+
+Include real-life scenario questions to test decision-making. For example:
+- "A company needs to process insurance claims: extract data from a form, verify against policy rules, flag fraud cases for human review, and auto-approve clean claims. How would you design this as a LangGraph workflow? What would your state look like? Where would you use conditional edges?"
+- "You're building a document translation pipeline. Sometimes the input is a PDF, sometimes plain text. The translation quality needs a confidence check — low confidence goes back for re-translation. Sketch the graph."
+
+**Important:** Ask me ONE question at a time. Wait for my answer, provide feedback, then ask the next question.
+
+After I answer each question, provide feedback on whether my understanding is correct, partially correct, or needs improvement. After all questions, give me an overall assessment:
+- ✅ **Ready to proceed** - I demonstrate solid understanding
+- ⚠️ **Review recommended** - I should revisit specific areas before moving on
+- ❌ **More study needed** - I should re-study the concept before proceeding
+
+Be encouraging but honest. It's better to identify gaps now than struggle later.
+
+Let's begin with Question 1.
 ```
 
 ---
@@ -833,6 +1157,99 @@ def create_interrupt_event(
 
 ---
 
+## Module 4 Mini Project: Support Ticket Router
+
+**Time**: ~1 hour
+
+Build a LangGraph workflow that classifies incoming support tickets and routes them through different processing paths based on urgency and category.
+
+**Requirements:**
+1. Define a state with: `ticket_text`, `category`, `urgency`, `response_draft`, `needs_escalation`
+2. Node 1: Classify the ticket (category + urgency) using structured LLM output
+3. Conditional edge: route `urgent` tickets to an escalation node, others to a draft-response node
+4. Final node: compile the output as structured JSON
+
+```python
+# ticket_router.py - Complete this
+
+from typing import TypedDict, Optional, Literal
+from langgraph.graph import StateGraph, END
+from langchain_openai import ChatOpenAI
+from pydantic import BaseModel
+
+# --- State ---
+class TicketState(TypedDict):
+    ticket_text: str
+    category: Optional[str]       # "billing", "technical", "general"
+    urgency: Optional[str]        # "urgent", "normal", "low"
+    response_draft: Optional[str]
+    needs_escalation: bool
+
+# --- Structured output for classification ---
+class TicketClassification(BaseModel):
+    category: str    # "billing", "technical", or "general"
+    urgency: str     # "urgent", "normal", or "low"
+    reason: str      # Brief explanation of classification
+
+# --- Nodes ---
+async def classify_ticket(state: TicketState) -> dict:
+    llm = ChatOpenAI(model="gpt-4o", temperature=0)
+    structured_llm = llm.with_structured_output(TicketClassification)
+    # TODO: Classify the ticket using the LLM
+    # Return {"category": ..., "urgency": ..., "needs_escalation": ...}
+    pass
+
+async def escalate_ticket(state: TicketState) -> dict:
+    # TODO: Return a response indicating the ticket has been escalated
+    pass
+
+async def draft_response(state: TicketState) -> dict:
+    llm = ChatOpenAI(model="gpt-4o", temperature=0.3)
+    # TODO: Draft a helpful response based on category and ticket text
+    pass
+
+def route_by_urgency(state: TicketState) -> Literal["escalate", "draft"]:
+    # TODO: Return "escalate" if needs_escalation is True, else "draft"
+    pass
+
+# --- Build graph ---
+def create_workflow():
+    workflow = StateGraph(TicketState)
+
+    workflow.add_node("classify", classify_ticket)
+    workflow.add_node("escalate", escalate_ticket)
+    workflow.add_node("draft", draft_response)
+
+    workflow.set_entry_point("classify")
+
+    # TODO: Add conditional edge from "classify" using route_by_urgency
+    # TODO: Add edges from "escalate" and "draft" to END
+
+    return workflow.compile()
+
+# --- Test ---
+if __name__ == "__main__":
+    import asyncio
+
+    tickets = [
+        "My server has been down for 2 hours and we're losing customers!",
+        "Can you update the billing address on my account?",
+        "How do I export my data to CSV?",
+    ]
+
+    app = create_workflow()
+    for ticket in tickets:
+        result = asyncio.run(app.ainvoke({"ticket_text": ticket, "needs_escalation": False}))
+        print(f"Ticket: {ticket[:50]}...")
+        print(f"  Category: {result['category']}, Urgency: {result['urgency']}")
+        print(f"  Escalated: {result['needs_escalation']}")
+        print(f"  Response: {result['response_draft'][:100]}...\n")
+```
+
+**What you'll learn:** StateGraph construction, structured LLM output with Pydantic, conditional routing based on state, end-to-end workflow execution.
+
+---
+
 # Module 5: Our Platform Patterns
 
 **Time**: ~4 hours | **Phase**: 1 (Core)
@@ -1001,6 +1418,61 @@ if reasoning_enabled and hasattr(chunk, "additional_kwargs"):
         # Stream reasoning with special event type
         yield f"data: {json.dumps({'event': 'reasoning', 'data': reasoning_content})}\n\n"
 ```
+
+---
+
+## Module 5 Mini Project: Trace a Request End-to-End
+
+**Time**: ~45 minutes
+
+This is a code-reading project. You'll trace a real user message through the platform's codebase and document every step.
+
+**Requirements:**
+
+Trace the following scenario through the actual code:
+
+> A user sends "What is our refund policy?" to a SimpleBot with RAG disabled.
+
+Open the codebase and fill in this trace document:
+
+```markdown
+# Request Trace: SimpleBot (No RAG)
+
+## Step 1: API Entry Point
+- File: `@/ai-agentic-platform-conversational-service/src/???`
+- What happens: [Describe how the request reaches SimpleBot]
+
+## Step 2: PII Detection
+- File: `simple.py` lines ???-???
+- What is checked: [List what texts are scanned]
+- What happens if PII is found: [Describe the early return]
+
+## Step 3: Prompt Construction
+- System prompt loaded from: [file path]
+- Template variables used: [list them]
+- Final message list order: [e.g., security_guardrails → system_prompt → history → human_message]
+
+## Step 4: Chain Assembly
+- Chain expression: [Write the LCEL chain, e.g., prompt | llm]
+- What does RunnableWithMessageHistory add: [explain]
+- How many past messages are kept: [number]
+
+## Step 5: LLM Invocation
+- Provider initialized in: `base.py` lines ???-???
+- Streaming method used: [invoke / stream / astream]
+- How are chunks formatted: [describe SSE format]
+
+## Step 6: Response Streaming
+- SSE event for content chunks: [exact format]
+- SSE event for final response: [exact format]
+- What metadata is included in the "done" event: [list fields]
+
+## Step 7: Cost Calculation
+- Method: `base.py` lines ???-???
+- Formula: [write it out]
+```
+
+**What you'll learn:** How all the concepts from Modules 1-4 (prompts, chains, memory, streaming, cost tracking) come together in a real production system.
 
 ---
 
